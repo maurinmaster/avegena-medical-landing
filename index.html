@@ -1,6 +1,35 @@
 <!DOCTYPE html>
 <html lang="de" class="scroll-smooth bg-background">
 <head>
+  <!-- Language Preference Detection & Root Redirection -->
+  <script>
+    (function() {
+      var savedLang = localStorage.getItem("preferredLanguage");
+      var currentLang = "de";
+      if (savedLang && savedLang !== currentLang) {
+        var validLangs = ["de","fr","it","en","pt-br"];
+        if (validLangs.indexOf(savedLang) !== -1) {
+          var target = savedLang === "de" ? "" : savedLang.split("-")[0] + "/";
+          var path = window.location.pathname;
+          if (path === "/" || path.endsWith("/index.html") || path.endsWith("/")) {
+            window.location.href = window.location.origin + "/" + target;
+          }
+        }
+      } else if (!savedLang) {
+        var browserLang = (navigator.language || navigator.userLanguage).toLowerCase();
+        var targetLang = null;
+        if (browserLang.startsWith("fr")) targetLang = "fr";
+        else if (browserLang.startsWith("it")) targetLang = "it";
+        else if (browserLang.startsWith("en")) targetLang = "en";
+        else if (browserLang.startsWith("pt")) targetLang = "pt";
+        
+        if (targetLang) {
+          localStorage.setItem("preferredLanguage", targetLang === "pt" ? "pt-br" : targetLang);
+          window.location.href = window.location.origin + "/" + targetLang + "/";
+        }
+      }
+    })();
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Avegena Medical Center | Personalisierte Medizin in Geuensee, Luzern</title>
@@ -21,6 +50,68 @@
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="assets/css/styles.css">
+
+  <link rel="canonical" href="https://www.avegena.ch/" />
+  <link rel="alternate" hreflang="de-CH" href="https://www.avegena.ch/" />
+  <link rel="alternate" hreflang="fr-CH" href="https://www.avegena.ch/fr/" />
+  <link rel="alternate" hreflang="it-CH" href="https://www.avegena.ch/it/" />
+  <link rel="alternate" hreflang="en-CH" href="https://www.avegena.ch/en/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://www.avegena.ch/pt/" />
+  <link rel="alternate" hreflang="x-default" href="https://www.avegena.ch/" />
+  <!-- Swiss Geo-Targeting Tags -->
+  <meta name="geo.region" content="CH-LU" />
+  <meta name="geo.placename" content="Geuensee" />
+  <meta name="geo.position" content="47.1994;8.1189" />
+  <meta name="ICBM" content="47.1994, 8.1189" />
+
+  <!-- Localized Schema.org JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "MedicalBusiness",
+  "name": "Avegena Medical Center",
+  "image": "https://www.avegena.ch/assets/images/logo-avegena.png",
+  "@id": "https://www.avegena.ch/#medicalcenter",
+  "url": "https://www.avegena.ch/",
+  "telephone": "+41 41 000 00 00",
+  "priceRange": "CHF",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Musterstrasse 12",
+    "addressLocality": "Geuensee",
+    "postalCode": "6232",
+    "addressRegion": "LU",
+    "addressCountry": "CH"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 47.1994,
+    "longitude": 8.1189
+  },
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ],
+    "opens": "08:00",
+    "closes": "18:00"
+  },
+  "areaServed": {
+    "@type": "AdministrativeArea",
+    "name": "Zentralschweiz"
+  },
+  "knowsAbout": [
+    "Personalisierte Medizin",
+    "Langlebigkeit",
+    "Seltene Krankheiten",
+    "Cannabinoid-Therapie"
+  ]
+}
+  </script>
 </head>
 <body class="font-sans antialiased bg-background text-foreground">
 
@@ -51,11 +142,11 @@
             </button>
             <div class="absolute right-0 z-50 mt-2 w-32 origin-top-right rounded-md bg-white shadow-lg ring-1 ring-black/5 focus:outline-none hidden transition-all" role="menu" aria-orientation="vertical" aria-labelledby="lang-menu-btn" id="lang-menu-dropdown">
               <div class="py-1" role="none">
-                <button class="flex w-full items-center px-4 py-2 text-sm text-left text-foreground hover:bg-secondary font-semibold" role="menuitem" data-lang="de">DE</button>
-                <button class="flex w-full items-center px-4 py-2 text-sm text-left text-muted-foreground hover:bg-secondary" role="menuitem" data-lang="fr">FR</button>
-                <button class="flex w-full items-center px-4 py-2 text-sm text-left text-muted-foreground hover:bg-secondary" role="menuitem" data-lang="it">IT</button>
-                <button class="flex w-full items-center px-4 py-2 text-sm text-left text-muted-foreground hover:bg-secondary" role="menuitem" data-lang="en">EN</button>
-                <button class="flex w-full items-center px-4 py-2 text-sm text-left text-muted-foreground hover:bg-secondary" role="menuitem" data-lang="pt-br">PT</button>
+                <a href="./" class="flex w-full items-center px-4 py-2 text-sm text-left text-foreground hover:bg-secondary font-semibold" role="menuitem">DE</a>
+                <a href="fr/" class="flex w-full items-center px-4 py-2 text-sm text-left text-muted-foreground hover:bg-secondary" role="menuitem">FR</a>
+                <a href="it/" class="flex w-full items-center px-4 py-2 text-sm text-left text-muted-foreground hover:bg-secondary" role="menuitem">IT</a>
+                <a href="en/" class="flex w-full items-center px-4 py-2 text-sm text-left text-muted-foreground hover:bg-secondary" role="menuitem">EN</a>
+                <a href="pt/" class="flex w-full items-center px-4 py-2 text-sm text-left text-muted-foreground hover:bg-secondary" role="menuitem">PT</a>
               </div>
             </div>
           </div>
@@ -100,11 +191,11 @@
         <div class="mt-6 border-t border-border/50 pt-6">
           <p class="text-xs text-muted-foreground mb-3 font-semibold" data-i18n="footer_lang">Sprache</p>
           <div class="flex flex-wrap gap-2">
-            <button class="mobile-lang-btn px-3 py-1.5 text-sm rounded-md transition-colors bg-white border border-border text-foreground font-semibold" data-lang="de">DE</button>
-            <button class="mobile-lang-btn px-3 py-1.5 text-sm rounded-md transition-colors bg-white/10 border border-border/50 text-muted-foreground hover:bg-secondary hover:text-foreground" data-lang="fr">FR</button>
-            <button class="mobile-lang-btn px-3 py-1.5 text-sm rounded-md transition-colors bg-white/10 border border-border/50 text-muted-foreground hover:bg-secondary hover:text-foreground" data-lang="it">IT</button>
-            <button class="mobile-lang-btn px-3 py-1.5 text-sm rounded-md transition-colors bg-white/10 border border-border/50 text-muted-foreground hover:bg-secondary hover:text-foreground" data-lang="en">EN</button>
-            <button class="mobile-lang-btn px-3 py-1.5 text-sm rounded-md transition-colors bg-white/10 border border-border/50 text-muted-foreground hover:bg-secondary hover:text-foreground" data-lang="pt-br">PT</button>
+            <a href="./" class="mobile-lang-btn px-3 py-1.5 text-sm rounded-md transition-colors bg-white border border-border text-foreground font-semibold">DE</a>
+            <a href="fr/" class="mobile-lang-btn px-3 py-1.5 text-sm rounded-md transition-colors bg-white/10 border border-border/50 text-muted-foreground hover:bg-secondary hover:text-foreground">FR</a>
+            <a href="it/" class="mobile-lang-btn px-3 py-1.5 text-sm rounded-md transition-colors bg-white/10 border border-border/50 text-muted-foreground hover:bg-secondary hover:text-foreground">IT</a>
+            <a href="en/" class="mobile-lang-btn px-3 py-1.5 text-sm rounded-md transition-colors bg-white/10 border border-border/50 text-muted-foreground hover:bg-secondary hover:text-foreground">EN</a>
+            <a href="pt/" class="mobile-lang-btn px-3 py-1.5 text-sm rounded-md transition-colors bg-white/10 border border-border/50 text-muted-foreground hover:bg-secondary hover:text-foreground">PT</a>
           </div>
         </div>
       </div>
@@ -125,9 +216,7 @@
           <!-- Left Column - Content -->
           <div class="flex flex-col gap-6 lg:gap-8 order-2 lg:order-1">
             <div class="inline-flex items-center gap-2">
-              <span data-i18n="hero_tag" class="text-sm font-medium text-muted-foreground tracking-wide">
-                Avegena Medical Center · Geuensee, Luzern
-              </span>
+              <span data-i18n="hero_tag" class="text-sm font-medium text-muted-foreground tracking-wide">Avegena Medical Center · Geuensee, Luzern</span>
             </div>
 
             <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight text-balance">
@@ -137,19 +226,11 @@
               <span class="text-[#1B8A6B]" data-i18n="hero_title_4">Schweiz.</span>
             </h1>
 
-            <p data-i18n="hero_description" class="text-lg text-muted-foreground leading-relaxed max-w-xl">
-              Im Avegena Medical Center verbinden wir modernste Diagnostik mit
-              einem ganzheitlichen Ansatz. Jeder Patient ist einzigartig – und
-              verdient eine Behandlung, die genauso individuell ist wie er selbst.
-            </p>
+            <p data-i18n="hero_description" class="text-lg text-muted-foreground leading-relaxed max-w-xl">Im Avegena Medical Center verbinden wir modernste Diagnostik mit einem ganzheitlichen Ansatz. Jeder Patient ist einzigartig – und verdient eine Behandlung, die genauso individuell ist wie er selbst.</p>
 
             <div class="flex flex-col sm:flex-row gap-4 mt-2">
-              <a href="#kontakt" data-i18n="hero_btn_appointment" class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ring-offset-background bg-accent hover:bg-accent/90 text-white h-12 px-8 text-base">
-                Termin vereinbaren
-              </a>
-              <a href="#behandlungen" data-i18n="hero_btn_treatments" class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ring-offset-background border border-primary text-primary hover:bg-primary/5 h-12 px-8 text-base bg-transparent">
-                Behandlungen ansehen
-              </a>
+              <a href="#kontakt" data-i18n="hero_btn_appointment" class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ring-offset-background bg-accent hover:bg-accent/90 text-white h-12 px-8 text-base">Termin vereinbaren</a>
+              <a href="#behandlungen" data-i18n="hero_btn_treatments" class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ring-offset-background border border-primary text-primary hover:bg-primary/5 h-12 px-8 text-base bg-transparent">Behandlungen ansehen</a>
             </div>
           </div>
 
@@ -220,14 +301,7 @@
             <span class="text-primary" data-i18n="philosophy_title_3">Geleitet von</span> 
             <span class="text-[#1B8A6B]" data-i18n="philosophy_title_4">Wissenschaft.</span>
           </h2>
-          <p data-i18n="philosophy_description" class="mt-6 text-lg text-muted-foreground leading-relaxed">
-            Der Name «Avegena» ist eine Hommage an Ibn Sina, bekannt als
-            Avicenna – einen der einflussreichsten Ärzte und Denker der
-            Medizingeschichte. Sein ganzheitlicher Ansatz, der Körper, Geist und
-            Seele als Einheit betrachtete, inspiriert unsere Philosophie bis
-            heute. Wir verbinden dieses zeitlose Wissen mit den neuesten
-            Erkenntnissen der modernen Medizin.
-          </p>
+          <p data-i18n="philosophy_description" class="mt-6 text-lg text-muted-foreground leading-relaxed">Der Name «Avegena» ist eine Hommage an Ibn Sina, bekannt als Avicenna – einen der einflussreichsten Ärzte und Denker der Medizingeschichte. Sein ganzheitlicher Ansatz, der Körper, Geist und Seele als Einheit betrachtete, inspiriert unsere Philosophie bis heute. Wir verbinden dieses zeitlose Wissen mit den neuesten Erkenntnissen der modernen Medizin.</p>
         </div>
 
         <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
@@ -238,9 +312,7 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-7 w-7"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
               </div>
               <h3 data-i18n="pillar_1_title" class="font-heading text-xl font-bold text-foreground mb-3">Autonomie</h3>
-              <p data-i18n="pillar_1_description" class="text-muted-foreground leading-relaxed">
-                Wir respektieren Ihre Entscheidungen und unterstützen Sie dabei, informierte Entscheidungen über Ihre Gesundheit zu treffen.
-              </p>
+              <p data-i18n="pillar_1_description" class="text-muted-foreground leading-relaxed">Wir respektieren Ihre Entscheidungen und unterstützen Sie dabei, informierte Entscheidungen über Ihre Gesundheit zu treffen.</p>
             </div>
           </div>
           <!-- Pillar 2 -->
@@ -250,9 +322,7 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-7 w-7"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
               </div>
               <h3 data-i18n="pillar_2_title" class="font-heading text-xl font-bold text-foreground mb-3">Teamarbeit</h3>
-              <p data-i18n="pillar_2_description" class="text-muted-foreground leading-relaxed">
-                Unsere Spezialisten arbeiten interdisziplinär zusammen, um Ihnen die bestmögliche Versorgung zu gewährleisten.
-              </p>
+              <p data-i18n="pillar_2_description" class="text-muted-foreground leading-relaxed">Unsere Spezialisten arbeiten interdisziplinär zusammen, um Ihnen die bestmögliche Versorgung zu gewährleisten.</p>
             </div>
           </div>
           <!-- Pillar 3 -->
@@ -262,9 +332,7 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-7 w-7"><path d="m11 17 2 2a1 1 0 0 0 1.4 0l4-4a1 1 0 0 0 0-1.4l-2-2a1 1 0 0 0-1.4 0l-4 4a1 1 0 0 0 0 1.4z"/><path d="m11 17-2.3-2.3a1 1 0 0 1 0-1.4l4-4a1 1 0 0 1 1.4 0l2.3 2.3a1 1 0 0 1 0 1.4l-4 4a1 1 0 0 1-1.4 0z"/><path d="m2 14 3.7-3.7a1 1 0 0 1 1.4 0L11 14"/><path d="m22 10-3.7 3.7a1 1 0 0 1-1.4 0L13 10"/></svg>
               </div>
               <h3 data-i18n="pillar_3_title" class="font-heading text-xl font-bold text-foreground mb-3">Partnerschaft</h3>
-              <p data-i18n="pillar_3_description" class="text-muted-foreground leading-relaxed">
-                Wir sehen uns als Ihren langfristigen Partner auf dem Weg zu mehr Gesundheit und Wohlbefinden.
-              </p>
+              <p data-i18n="pillar_3_description" class="text-muted-foreground leading-relaxed">Wir sehen uns als Ihren langfristigen Partner auf dem Weg zu mehr Gesundheit und Wohlbefinden.</p>
             </div>
           </div>
         </div>
@@ -279,10 +347,7 @@
             <span class="text-primary" data-i18n="treatments_title_1">Unsere</span> 
             <span class="text-accent" data-i18n="treatments_title_2">Behandlungsbereiche</span>
           </h2>
-          <p data-i18n="treatments_subtitle" class="mt-4 text-lg text-muted-foreground">
-            Spezialisierte medizinische Versorgung in sieben Kernbereichen –
-            immer mit dem Menschen im Mittelpunkt.
-          </p>
+          <p data-i18n="treatments_subtitle" class="mt-4 text-lg text-muted-foreground">Spezialisierte medizinische Versorgung in sieben Kernbereichen – immer mit dem Menschen im Mittelpunkt.</p>
         </div>
 
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -293,9 +358,7 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6 text-accent group-hover:text-white transition-colors duration-300"><path d="M4.7 19.3C6.6 21.2 9.6 22 12 21.2a9.7 9.7 0 0 0 5-4L17 17c-2 0-4-1.4-5-3.2L11 12.3c-1-1.8-3-3.2-5-3.2l-1 .1a9.7 9.7 0 0 0-4 5c-.8 2.4.1 5.4 2 7.3Z"/><path d="M19.3 4.7C17.4 2.8 14.4 2 12 2.8a9.7 9.7 0 0 0-5 4L7 7c2 0 4 1.4 5 3.2l1 1.5c1 1.8 3 3.2 5 3.2l1-.1a9.7 9.7 0 0 0 4-5c.8-2.4-.1-5.4-2-7.3Z"/><path d="m9 15 6-6"/></svg>
               </div>
               <h3 data-i18n="treatment_1_title" class="font-heading text-lg font-bold text-foreground mb-2">Personalisierte Medizin</h3>
-              <p data-i18n="treatment_1_desc" class="text-muted-foreground text-sm leading-relaxed mb-4">
-                Individuelle Therapieansätze basierend auf Ihrer genetischen Disposition und Ihrem Lebensstil.
-              </p>
+              <p data-i18n="treatment_1_desc" class="text-muted-foreground text-sm leading-relaxed mb-4">Individuelle Therapieansätze basierend auf Ihrer genetischen Disposition und Ihrem Lebensstil.</p>
             </div>
           </div>
           <!-- Treatment 2 -->
@@ -305,9 +368,7 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6 text-accent group-hover:text-white transition-colors duration-300"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l1.5-4.5 2 9 1.5-4.5h6.27"/></svg>
               </div>
               <h3 data-i18n="treatment_2_title" class="font-heading text-lg font-bold text-foreground mb-2">Präventiv- & Langlebigkeitsmedizin</h3>
-              <p data-i18n="treatment_2_desc" class="text-muted-foreground text-sm leading-relaxed mb-4">
-                Vorbeugende Strategien für ein gesundes und langes Leben mit wissenschaftlich fundierten Methoden.
-              </p>
+              <p data-i18n="treatment_2_desc" class="text-muted-foreground text-sm leading-relaxed mb-4">Vorbeugende Strategien für ein gesundes und langes Leben mit wissenschaftlich fundierten Methoden.</p>
             </div>
           </div>
           <!-- Treatment 3 -->
@@ -317,9 +378,7 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6 text-accent group-hover:text-white transition-colors duration-300"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0-14 0"/><path d="M10 14h2"/><path d="M9 10H5"/><path d="M12 2H9a3 3 0 0 0-3 3v5a3 3 0 0 0 3 3h3a3 3 0 0 0 3-3V5a3 3 0 0 0-3-3Z"/><path d="M21 22a9 9 0 0 0-9-9"/></svg>
               </div>
               <h3 data-i18n="treatment_3_title" class="font-heading text-lg font-bold text-foreground mb-2">Seltene Krankheiten</h3>
-              <p data-i18n="treatment_3_desc" class="text-muted-foreground text-sm leading-relaxed mb-4">
-                Spezialisierte Diagnostik und Behandlung für komplexe und seltene Erkrankungen.
-              </p>
+              <p data-i18n="treatment_3_desc" class="text-muted-foreground text-sm leading-relaxed mb-4">Spezialisierte Diagnostik und Behandlung für komplexe und seltene Erkrankungen.</p>
             </div>
           </div>
           <!-- Treatment 4 -->
@@ -329,9 +388,7 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6 text-accent group-hover:text-white transition-colors duration-300"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
               </div>
               <h3 data-i18n="treatment_4_title" class="font-heading text-lg font-bold text-foreground mb-2">Männergesundheit & Hormone</h3>
-              <p data-i18n="treatment_4_desc" class="text-muted-foreground text-sm leading-relaxed mb-4">
-                Umfassende Betreuung für hormonelle Balance und männerspezifische Gesundheitsthemen.
-              </p>
+              <p data-i18n="treatment_4_desc" class="text-muted-foreground text-sm leading-relaxed mb-4">Umfassende Betreuung für hormonelle Balance und männerspezifische Gesundheitsthemen.</p>
             </div>
           </div>
           <!-- Treatment 5 -->
@@ -341,9 +398,7 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6 text-accent group-hover:text-white transition-colors duration-300"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 3.58 1 9.3A7 7 0 0 1 11 20z"/><path d="M19 2c-2.26 4.33-5.27 7.14-8 10"/></svg>
               </div>
               <h3 data-i18n="treatment_5_title" class="font-heading text-lg font-bold text-foreground mb-2">Cannabinoid-Therapie</h3>
-              <p data-i18n="treatment_5_desc" class="text-muted-foreground text-sm leading-relaxed mb-4">
-                Medizinisch kontrollierte Anwendung von Cannabinoiden für ausgewählte Indikationen.
-              </p>
+              <p data-i18n="treatment_5_desc" class="text-muted-foreground text-sm leading-relaxed mb-4">Medizinisch kontrollierte Anwendung von Cannabinoiden für ausgewählte Indikationen.</p>
             </div>
           </div>
           <!-- Treatment 6 -->
@@ -353,9 +408,7 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6 text-accent group-hover:text-white transition-colors duration-300"><path d="M4 2h16a2 2 0 0 1 2 2v5a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V4a2 2 0 0 1 2-2Z"/><path d="M8 15v1a6 6 0 0 0 6 6h2"/><circle cx="20" cy="10" r="2"/></svg>
               </div>
               <h3 data-i18n="treatment_6_title" class="font-heading text-lg font-bold text-foreground mb-2">Palliativ- & Arbeitsmedizin</h3>
-              <p data-i18n="treatment_6_desc" class="text-muted-foreground text-sm leading-relaxed mb-4">
-                Ganzheitliche Betreuung in schwierigen Lebensphasen und betriebliche Gesundheitsvorsorge.
-              </p>
+              <p data-i18n="treatment_6_desc" class="text-muted-foreground text-sm leading-relaxed mb-4">Ganzheitliche Betreuung in schwierigen Lebensphasen und betriebliche Gesundheitsvorsorge.</p>
             </div>
           </div>
         </div>
@@ -374,12 +427,7 @@
               <span class="text-primary" data-i18n="dna_title_3">Ihr Lebensstil. Ihre</span> 
               <span class="text-[#1B8A6B]" data-i18n="dna_title_4">Behandlung.</span>
             </h2>
-            <p data-i18n="dna_description" class="text-lg text-muted-foreground leading-relaxed">
-              Keine zwei Menschen sind gleich – warum sollte ihre medizinische
-              Versorgung es sein? Unsere personalisierten Behandlungsansätze
-              berücksichtigen Ihre einzigartige genetische Konstitution und Ihren
-              Lebensstil für optimale Ergebnisse.
-            </p>
+            <p data-i18n="dna_description" class="text-lg text-muted-foreground leading-relaxed">Keine zwei Menschen sind gleich – warum sollte ihre medizinische Versorgung es sein? Unsere personalisierten Behandlungsansätze berücksichtigen Ihre einzigartige genetische Konstitution und Ihren Lebensstil für optimale Ergebnisse.</p>
 
             <ul class="space-y-4 pt-2">
               <li class="flex items-start gap-3">
@@ -409,9 +457,7 @@
             </ul>
 
             <div class="pt-4">
-              <a href="#kontakt" data-i18n="dna_btn" class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ring-offset-background bg-accent hover:bg-accent/90 text-white h-12 px-8">
-                Beratungsgespräch vereinbaren
-              </a>
+              <a href="#kontakt" data-i18n="dna_btn" class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ring-offset-background bg-accent hover:bg-accent/90 text-white h-12 px-8">Beratungsgespräch vereinbaren</a>
             </div>
           </div>
 
@@ -463,9 +509,7 @@
             <span class="text-primary" data-i18n="journey_title_1">Ihr Weg zu</span> 
             <span class="text-accent" data-i18n="journey_title_2">besserer Gesundheit</span>
           </h2>
-          <p data-i18n="journey_subtitle" class="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            Ein strukturierter Prozess, der Sie in jeder Phase begleitet.
-          </p>
+          <p data-i18n="journey_subtitle" class="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">Ein strukturierter Prozess, der Sie in jeder Phase begleitet.</p>
         </div>
 
         <div class="relative">
@@ -479,9 +523,7 @@
                 01
               </div>
               <h3 data-i18n="journey_step_1_title" class="font-heading text-xl font-bold text-foreground mb-2">Erstgespräch</h3>
-              <p data-i18n="journey_step_1_desc" class="text-muted-foreground text-sm leading-relaxed">
-                Wir lernen Sie kennen und verstehen Ihre gesundheitlichen Anliegen und Ziele.
-              </p>
+              <p data-i18n="journey_step_1_desc" class="text-muted-foreground text-sm leading-relaxed">Wir lernen Sie kennen und verstehen Ihre gesundheitlichen Anliegen und Ziele.</p>
             </div>
             <!-- Step 2 -->
             <div class="relative text-center lg:text-left">
@@ -489,9 +531,7 @@
                 02
               </div>
               <h3 data-i18n="journey_step_2_title" class="font-heading text-xl font-bold text-foreground mb-2">Diagnostik</h3>
-              <p data-i18n="journey_step_2_desc" class="text-muted-foreground text-sm leading-relaxed">
-                Umfassende Untersuchungen und modernste Laboranalysen für ein vollständiges Bild.
-              </p>
+              <p data-i18n="journey_step_2_desc" class="text-muted-foreground text-sm leading-relaxed">Umfassende Untersuchungen und modernste Laboranalysen für ein vollständiges Bild.</p>
             </div>
             <!-- Step 3 -->
             <div class="relative text-center lg:text-left">
@@ -499,9 +539,7 @@
                 03
               </div>
               <h3 data-i18n="journey_step_3_title" class="font-heading text-xl font-bold text-foreground mb-2">Individueller Plan</h3>
-              <p data-i18n="journey_step_3_desc" class="text-muted-foreground text-sm leading-relaxed">
-                Gemeinsam entwickeln wir einen massgeschneiderten Behandlungsplan für Sie.
-              </p>
+              <p data-i18n="journey_step_3_desc" class="text-muted-foreground text-sm leading-relaxed">Gemeinsam entwickeln wir einen massgeschneiderten Behandlungsplan für Sie.</p>
             </div>
             <!-- Step 4 -->
             <div class="relative text-center lg:text-left">
@@ -509,9 +547,7 @@
                 04
               </div>
               <h3 data-i18n="journey_step_4_title" class="font-heading text-xl font-bold text-foreground mb-2">Begleitung</h3>
-              <p data-i18n="journey_step_4_desc" class="text-muted-foreground text-sm leading-relaxed">
-                Kontinuierliche Betreuung und Anpassung für nachhaltigen Behandlungserfolg.
-              </p>
+              <p data-i18n="journey_step_4_desc" class="text-muted-foreground text-sm leading-relaxed">Kontinuierliche Betreuung und Anpassung für nachhaltigen Behandlungserfolg.</p>
             </div>
           </div>
         </div>
@@ -527,16 +563,9 @@
             <span class="text-accent" data-i18n="banner_title_2">ausgeschöpft</span> 
             <span class="text-white" data-i18n="banner_title_3">sind.</span>
           </h2>
-          <p data-i18n="banner_desc" class="mt-6 text-lg text-white/80 leading-relaxed max-w-2xl mx-auto">
-            Komplexe Erkrankungen erfordern besondere Expertise. Unser
-            interdisziplinäres Team ist spezialisiert auf Fälle, bei denen
-            konventionelle Ansätze keine Lösung gebracht haben. Wir nehmen uns
-            die Zeit, die Ihr Fall verdient.
-          </p>
+          <p data-i18n="banner_desc" class="mt-6 text-lg text-white/80 leading-relaxed max-w-2xl mx-auto">Komplexe Erkrankungen erfordern besondere Expertise. Unser interdisziplinäres Team ist spezialisiert auf Fälle, bei denen konventionelle Ansätze keine Lösung gebracht haben. Wir nehmen uns die Zeit, die Ihr Fall verdient.</p>
           <div class="mt-8">
-            <a href="#kontakt" data-i18n="banner_btn" class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ring-offset-background border border-white text-white hover:bg-white hover:text-primary h-12 px-8 bg-transparent">
-              Sprechen Sie mit Dr. Westphal
-            </a>
+            <a href="#kontakt" data-i18n="banner_btn" class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ring-offset-background border border-white text-white hover:bg-white hover:text-primary h-12 px-8 bg-transparent">Sprechen Sie mit Dr. Westphal</a>
           </div>
         </div>
       </div>
@@ -550,9 +579,7 @@
             <span class="text-primary" data-i18n="locations_title_1">Unsere</span> 
             <span class="text-accent" data-i18n="locations_title_2">Standorte</span>
           </h2>
-          <p data-i18n="locations_subtitle" class="mt-4 text-lg text-muted-foreground">
-            Drei Standorte in der Zentralschweiz – immer in Ihrer Nähe.
-          </p>
+          <p data-i18n="locations_subtitle" class="mt-4 text-lg text-muted-foreground">Drei Standorte in der Zentralschweiz – immer in Ihrer Nähe.</p>
         </div>
 
         <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
@@ -664,9 +691,7 @@
             <span class="text-primary" data-i18n="faq_title_1">Häufig gestellte</span> 
             <span class="text-accent" data-i18n="faq_title_2">Fragen</span>
           </h2>
-          <p data-i18n="faq_subtitle" class="mt-4 text-lg text-muted-foreground">
-            Antworten auf die wichtigsten Fragen unserer Patienten.
-          </p>
+          <p data-i18n="faq_subtitle" class="mt-4 text-lg text-muted-foreground">Antworten auf die wichtigsten Fragen unserer Patienten.</p>
         </div>
 
         <div class="max-w-3xl mx-auto space-y-4">
@@ -679,9 +704,7 @@
               </button>
             </h3>
             <div class="faq-content overflow-hidden transition-all duration-300 max-h-0">
-              <div data-i18n="faq_1_a" class="text-muted-foreground pb-5 leading-relaxed text-sm">
-                Personalisierte Medizin berücksichtigt Ihre individuellen genetischen, biochemischen und lebensstilbezogenen Faktoren, um Therapien zu entwickeln, die optimal auf Sie zugeschnitten sind. Wir nutzen modernste Diagnostik, um ein umfassendes Bild Ihrer Gesundheit zu erstellen.
-              </div>
+              <div data-i18n="faq_1_a" class="text-muted-foreground pb-5 leading-relaxed text-sm">Personalisierte Medizin berücksichtigt Ihre individuellen genetischen, biochemischen und lebensstilbezogenen Faktoren, um Therapien zu entwickeln, die optimal auf Sie zugeschnitten sind. Wir nutzen modernste Diagnostik, um ein umfassendes Bild Ihrer Gesundheit zu erstellen.</div>
             </div>
           </div>
           <!-- FAQ 2 -->
@@ -693,9 +716,7 @@
               </button>
             </h3>
             <div class="faq-content overflow-hidden transition-all duration-300 max-h-0">
-              <div data-i18n="faq_2_a" class="text-muted-foreground pb-5 leading-relaxed text-sm">
-                Viele unserer Leistungen werden von der Grundversicherung oder Zusatzversicherungen übernommen. Wir beraten Sie gerne vor Behandlungsbeginn über die erwarteten Kosten und mögliche Kostenübernahmen durch Ihre Versicherung.
-              </div>
+              <div data-i18n="faq_2_a" class="text-muted-foreground pb-5 leading-relaxed text-sm">Viele unserer Leistungen werden von der Grundversicherung oder Zusatzversicherungen übernommen. Wir beraten Sie gerne vor Behandlungsbeginn über die erwarteten Kosten und mögliche Kostenübernahmen durch Ihre Versicherung.</div>
             </div>
           </div>
           <!-- FAQ 3 -->
@@ -707,9 +728,7 @@
               </button>
             </h3>
             <div class="faq-content overflow-hidden transition-all duration-300 max-h-0">
-              <div data-i18n="faq_3_a" class="text-muted-foreground pb-5 leading-relaxed text-sm">
-                Wir bemühen uns, Ihnen innerhalb von 1-2 Wochen einen Ersttermin anbieten zu können. Bei dringenden Anliegen sind auch kurzfristigere Termine möglich. Kontaktieren Sie uns telefonisch oder per WhatsApp für eine schnelle Terminvereinbarung.
-              </div>
+              <div data-i18n="faq_3_a" class="text-muted-foreground pb-5 leading-relaxed text-sm">Wir bemühen uns, Ihnen innerhalb von 1-2 Wochen einen Ersttermin anbieten zu können. Bei dringenden Anliegen sind auch kurzfristigere Termine möglich. Kontaktieren Sie uns telefonisch oder per WhatsApp für eine schnelle Terminvereinbarung.</div>
             </div>
           </div>
           <!-- FAQ 4 -->
@@ -721,9 +740,7 @@
               </button>
             </h3>
             <div class="faq-content overflow-hidden transition-all duration-300 max-h-0">
-              <div data-i18n="faq_4_a" class="text-muted-foreground pb-5 leading-relaxed text-sm">
-                Für die meisten unserer Leistungen ist keine Überweisung erforderlich. Sie können sich direkt an uns wenden. Wenn Sie eine Überweisung haben, bringen Sie diese gerne zum Ersttermin mit, da sie für gewisse Versicherungsleistungen relevant sein kann.
-              </div>
+              <div data-i18n="faq_4_a" class="text-muted-foreground pb-5 leading-relaxed text-sm">Für die meisten unserer Leistungen ist keine Überweisung erforderlich. Sie können sich direkt an uns wenden. Wenn Sie eine Überweisung haben, bringen Sie diese gerne zum Ersttermin mit, da sie für gewisse Versicherungsleistungen relevant sein kann.</div>
             </div>
           </div>
           <!-- FAQ 5 -->
@@ -735,9 +752,7 @@
               </button>
             </h3>
             <div class="faq-content overflow-hidden transition-all duration-300 max-h-0">
-              <div data-i18n="faq_5_a" class="text-muted-foreground pb-5 leading-relaxed text-sm">
-                Eine genetische Analyse beginnt mit einer einfachen Speichelprobe oder Blutentnahme. Die Probe wird in spezialisierten Laboren analysiert. Nach etwa 2-4 Wochen besprechen wir die Ergebnisse ausführlich mit Ihnen und leiten daraus individuelle Empfehlungen ab.
-              </div>
+              <div data-i18n="faq_5_a" class="text-muted-foreground pb-5 leading-relaxed text-sm">Eine genetische Analyse beginnt mit einer einfachen Speichelprobe oder Blutentnahme. Die Probe wird in spezialisierten Laboren analysiert. Nach etwa 2-4 Wochen besprechen wir die Ergebnisse ausführlich mit Ihnen und leiten daraus individuelle Empfehlungen ab.</div>
             </div>
           </div>
           <!-- FAQ 6 -->
@@ -749,9 +764,7 @@
               </button>
             </h3>
             <div class="faq-content overflow-hidden transition-all duration-300 max-h-0">
-              <div data-i18n="faq_6_a" class="text-muted-foreground pb-5 leading-relaxed text-sm">
-                Ja, wir bieten für geeignete Konsultationen auch Video-Sprechstunden an. Dies ist besonders praktisch für Folgeberatungen und Besprechungen von Laborergebnissen. Sprechen Sie uns bei der Terminvereinbarung einfach darauf an.
-              </div>
+              <div data-i18n="faq_6_a" class="text-muted-foreground pb-5 leading-relaxed text-sm">Ja, wir bieten für geeignete Konsultationen auch Video-Sprechstunden an. Dies ist besonders praktisch für Folgeberatungen und Besprechungen von Laborergebnissen. Sprechen Sie uns bei der Terminvereinbarung einfach darauf an.</div>
             </div>
           </div>
         </div>
@@ -765,11 +778,7 @@
           <span class="text-primary" data-i18n="contact_title_1">Ihre Gesundheit verdient einen</span> 
           <span class="text-accent" data-i18n="contact_title_2">persönlichen Plan.</span>
         </h2>
-        <p data-i18n="contact_description" class="text-lg text-muted-foreground leading-relaxed max-w-xl mx-auto">
-          Nehmen Sie noch heute Kontakt mit uns auf und erfahren Sie, wie
-          wir Ihnen helfen können. Unser Team freut sich darauf, Sie
-          kennenzulernen.
-        </p>
+        <p data-i18n="contact_description" class="text-lg text-muted-foreground leading-relaxed max-w-xl mx-auto">Nehmen Sie noch heute Kontakt mit uns auf und erfahren Sie, wie wir Ihnen helfen können. Unser Team freut sich darauf, Sie kennenzulernen.</p>
 
         <div class="pt-4 flex justify-center">
           <a href="https://wa.me/41000000000" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ring-offset-background bg-[#25D366] hover:bg-[#20bd5a] text-white h-12 px-8 gap-2">
@@ -800,11 +809,7 @@
         <!-- Column 1 - Logo & Mission -->
         <div class="space-y-4">
           <img src="assets/images/logo-avegena.png" alt="Avegena Medical Center Logo" class="h-10 w-auto brightness-0 invert" />
-          <p data-i18n="footer_desc" class="text-sm text-white/70 leading-relaxed">
-            Ihr Schweizer Zentrum für personalisierte Medizin, Langlebigkeit
-            und die Behandlung seltener Krankheiten. Wir verbinden
-            wissenschaftliche Exzellenz mit persönlicher Betreuung.
-          </p>
+          <p data-i18n="footer_desc" class="text-sm text-white/70 leading-relaxed">Ihr Schweizer Zentrum für personalisierte Medizin, Langlebigkeit und die Behandlung seltener Krankheiten. Wir verbinden wissenschaftliche Exzellenz mit persönlicher Betreuung.</p>
         </div>
 
         <!-- Column 2 - Navigation -->
@@ -841,11 +846,11 @@
         <div>
           <h3 data-i18n="footer_lang" class="font-semibold text-white mb-4">Sprache</h3>
           <div class="flex flex-wrap gap-2">
-            <button class="footer-lang-btn px-3 py-1.5 text-sm rounded-md transition-colors bg-white text-foreground font-semibold" data-lang="de" aria-current="true">DE</button>
-            <button class="footer-lang-btn px-3 py-1.5 text-sm rounded-md transition-colors bg-white/10 text-white/70 hover:bg-white/20" data-lang="fr">FR</button>
-            <button class="footer-lang-btn px-3 py-1.5 text-sm rounded-md transition-colors bg-white/10 text-white/70 hover:bg-white/20" data-lang="it">IT</button>
-            <button class="footer-lang-btn px-3 py-1.5 text-sm rounded-md transition-colors bg-white/10 text-white/70 hover:bg-white/20" data-lang="en">EN</button>
-            <button class="footer-lang-btn px-3 py-1.5 text-sm rounded-md transition-colors bg-white/10 text-white/70 hover:bg-white/20" data-lang="pt-br">PT</button>
+            <a href="./" class="footer-lang-btn px-3 py-1.5 text-sm rounded-md transition-colors bg-white text-foreground font-semibold" aria-current="page">DE</a>
+            <a href="fr/" class="footer-lang-btn px-3 py-1.5 text-sm rounded-md transition-colors bg-white/10 text-white/70 hover:bg-white/20" >FR</a>
+            <a href="it/" class="footer-lang-btn px-3 py-1.5 text-sm rounded-md transition-colors bg-white/10 text-white/70 hover:bg-white/20" >IT</a>
+            <a href="en/" class="footer-lang-btn px-3 py-1.5 text-sm rounded-md transition-colors bg-white/10 text-white/70 hover:bg-white/20" >EN</a>
+            <a href="pt/" class="footer-lang-btn px-3 py-1.5 text-sm rounded-md transition-colors bg-white/10 text-white/70 hover:bg-white/20" >PT</a>
           </div>
         </div>
       </div>
@@ -868,9 +873,7 @@
               <a href="/agb" data-i18n="footer_legal_agb" class="hover:text-white transition-colors">AGB</a>
             </span>
           </div>
-          <p data-i18n="footer_badge" class="text-xs text-white/40 text-center md:text-right">
-            Zugelassen durch Swissmedic · Alle Behandlungen gemäss Schweizer Medizinalrecht
-          </p>
+          <p data-i18n="footer_badge" class="text-xs text-white/40 text-center md:text-right">Zugelassen durch Swissmedic · Alle Behandlungen gemäss Schweizer Medizinalrecht</p>
         </div>
       </div>
     </div>

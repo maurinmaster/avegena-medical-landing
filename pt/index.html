@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth bg-background">
+<head>
+  <!-- Language Preference Preservation -->
+  <script>
+    localStorage.setItem("preferredLanguage", "pt-br");
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avegena Medical Center | Medicina personalizada em Geuensee, Lucerna</title>
+  <meta name="description" content="Avegena Medical Center – Seu centro suíço de medicina personalizada, longevidade e doenças raras. Planos de tratamento individualizados com mais de 20 anos de experiência.">
+  <meta name="keywords" content="medicina personalizada, longevidade, doenças raras, Geuensee, Lucerna, Suíça, Avegena">
+  <meta name="theme-color" content="#0A3D62">
+  
+  <!-- Icons -->
+  <link rel="icon" type="image/png" href="../assets/icon-light-32x32.png" media="(prefers-color-scheme: light)">
+  <link rel="icon" type="image/png" href="../assets/icon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+  <link rel="apple-touch-icon" href="../assets/apple-icon.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="../assets/css/styles.css">
+
+  <link rel="canonical" href="https://www.avegena.ch/pt/" />
+  <link rel="alternate" hreflang="de-CH" href="https://www.avegena.ch/" />
+  <link rel="alternate" hreflang="fr-CH" href="https://www.avegena.ch/fr/" />
+  <link rel="alternate" hreflang="it-CH" href="https://www.avegena.ch/it/" />
+  <link rel="alternate" hreflang="en-CH" href="https://www.avegena.ch/en/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://www.avegena.ch/pt/" />
+  <link rel="alternate" hreflang="x-default" href="https://www.avegena.ch/" />
+  <!-- Swiss Geo-Targeting Tags -->
+  <meta name="geo.region" content="CH-LU" />
+  <meta name="geo.placename" content="Geuensee" />
+  <meta name="geo.position" content="47.1994;8.1189" />
+  <meta name="ICBM" content="47.1994, 8.1189" />
+
+  <!-- Localized Schema.org JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "MedicalBusiness",
+  "name": "Avegena Medical Center",
+  "image": "https://www.avegena.ch/assets/images/logo-avegena.png",
+  "@id": "https://www.avegena.ch/#medicalcenter",
+  "url": "https://www.avegena.ch/",
+  "telephone": "+41 41 000 00 00",
+  "priceRange": "CHF",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Musterstrasse 12",
+    "addressLocality": "Geuensee",
+    "postalCode": "6232",
+    "addressRegion": "LU",
+    "addressCountry": "CH"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 47.1994,
+    "longitude": 8.1189
+  },
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ],
+    "opens": "08:00",
+    "closes": "18:00"
+  },
+  "areaServed": {
+    "@type": "AdministrativeArea",
+    "name": "Zentralschweiz"
+  },
+  "knowsAbout": [
+    "Medicina Personalizada",
+    "Longevidade",
+    "Doenças Raras",
+    "Terapia com Canabinoides"
+  ]
+}
+  </script>
+</head>
+<body class="font-sans antialiased bg-background text-foreground">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 w-full transition-all duration-300 bg-white">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+      <div class="flex h-20 items-center justify-between">
+        <!-- Logo -->
+        <a href="#" class="flex items-center">
+          <img src="../assets/images/logo-avegena.png" alt="Avegena Medical Center" class="h-12 w-auto" />
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="#ueber-uns" data-i18n="nav_about" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Sobre nós</a>
+          <a href="#behandlungen" data-i18n="nav_treatments" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Tratamentos</a>
+          <a href="#standorte" data-i18n="nav_locations" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Unidades</a>
+          <a href="#kontakt" data-i18n="nav_contact" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Contato</a>
+        </nav>
+
+        <!-- Header Actions: Language & WhatsApp Desktop -->
+        <div class="hidden md:flex items-center gap-4">
+          <!-- Desktop Language Dropdown -->
+          <div class="relative inline-block text-left">
+            <button type="button" class="inline-flex items-center gap-1.5 rounded-md border border-input bg-background px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors focus:outline-none" id="lang-menu-btn" aria-haspopup="true" aria-expanded="false">
+              <span>PT</span>
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            </button>
+            <div class="absolute right-0 z-50 mt-2 w-32 origin-top-right rounded-md bg-white shadow-lg ring-1 ring-black/5 focus:outline-none hidden transition-all" role="menu" aria-orientation="vertical" aria-labelledby="lang-menu-btn" id="lang-menu-dropdown">
+              <div class="py-1" role="none">
+                <a href="../" class="flex w-full items-center px-4 py-2 text-sm text-left text-muted-foreground hover:bg-secondary" role="menuitem">DE</a>
+                <a href="../fr/" class="flex w-full items-center px-4 py-2 text-sm text-left text-muted-foreground hover:bg-secondary" role="menuitem">FR</a>
+                <a href="../it/" class="flex w-full items-center px-4 py-2 text-sm text-left text-muted-foreground hover:bg-secondary" role="menuitem">IT</a>
+                <a href="../en/" class="flex w-full items-center px-4 py-2 text-sm text-left text-muted-foreground hover:bg-secondary" role="menuitem">EN</a>
+                <a href="../pt/" class="flex w-full items-center px-4 py-2 text-sm text-left text-foreground hover:bg-secondary font-semibold" role="menuitem">PT</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- WhatsApp Button -->
+          <a href="https://wa.me/41000000000" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ring-offset-background bg-[#25D366] hover:bg-[#20bd5a] text-white h-10 px-4 py-2 gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+            <span data-i18n="whatsapp_btn">WhatsApp</span>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Trigger -->
+        <button class="mobile-menu-trigger md:hidden inline-flex items-center justify-center rounded-md p-2 text-muted-foreground hover:bg-secondary hover:text-foreground focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary" aria-label="Menü öffnen">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Drawer (Slide-out Sheet) -->
+  <div class="mobile-menu fixed inset-0 z-50 flex justify-end translate-x-full transition-transform duration-300 pointer-events-none" aria-modal="true" role="dialog">
+    <!-- Backdrop overlay -->
+    <div class="mobile-menu-backdrop absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-300 pointer-events-auto"></div>
+    
+    <!-- Drawer content -->
+    <div class="relative w-[300px] sm:w-[350px] bg-white h-full p-6 shadow-xl flex flex-col justify-between pointer-events-auto z-10">
+      <div>
+        <div class="flex justify-between items-center mb-8">
+          <img src="../assets/images/logo-avegena.png" alt="Avegena Medical Center" class="h-8 w-auto" />
+          <button class="mobile-menu-close inline-flex items-center justify-center p-2 rounded-md text-muted-foreground hover:bg-secondary hover:text-foreground focus:outline-none focus:ring-2 focus:ring-primary" aria-label="Menü schließen">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <nav class="flex flex-col gap-4">
+          <a href="#ueber-uns" data-i18n="nav_about" class="text-lg font-medium text-foreground hover:text-primary transition-colors py-2 border-b border-border/50">Sobre nós</a>
+          <a href="#behandlungen" data-i18n="nav_treatments" class="text-lg font-medium text-foreground hover:text-primary transition-colors py-2 border-b border-border/50">Tratamentos</a>
+          <a href="#standorte" data-i18n="nav_locations" class="text-lg font-medium text-foreground hover:text-primary transition-colors py-2 border-b border-border/50">Unidades</a>
+          <a href="#kontakt" data-i18n="nav_contact" class="text-lg font-medium text-foreground hover:text-primary transition-colors py-2 border-b border-border/50">Contato</a>
+        </nav>
+
+        <!-- Mobile Language List -->
+        <div class="mt-6 border-t border-border/50 pt-6">
+          <p class="text-xs text-muted-foreground mb-3 font-semibold" data-i18n="footer_lang">Idioma</p>
+          <div class="flex flex-wrap gap-2">
+            <a href="../" class="mobile-lang-btn px-3 py-1.5 text-sm rounded-md transition-colors bg-white/10 border border-border/50 text-muted-foreground hover:bg-secondary hover:text-foreground">DE</a>
+            <a href="../fr/" class="mobile-lang-btn px-3 py-1.5 text-sm rounded-md transition-colors bg-white/10 border border-border/50 text-muted-foreground hover:bg-secondary hover:text-foreground">FR</a>
+            <a href="../it/" class="mobile-lang-btn px-3 py-1.5 text-sm rounded-md transition-colors bg-white/10 border border-border/50 text-muted-foreground hover:bg-secondary hover:text-foreground">IT</a>
+            <a href="../en/" class="mobile-lang-btn px-3 py-1.5 text-sm rounded-md transition-colors bg-white/10 border border-border/50 text-muted-foreground hover:bg-secondary hover:text-foreground">EN</a>
+            <a href="../pt/" class="mobile-lang-btn px-3 py-1.5 text-sm rounded-md transition-colors bg-white border border-border text-foreground font-semibold">PT</a>
+          </div>
+        </div>
+      </div>
+      <div>
+        <a href="https://wa.me/41000000000" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ring-offset-background bg-[#25D366] hover:bg-[#20bd5a] text-white h-12 px-4 py-2 gap-2 w-full">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+          <span data-i18n="whatsapp_cta">Contato via WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="relative min-h-[calc(100vh-80px)] bg-white flex items-center">
+      <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 w-full">
+        <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center py-12 lg:py-0 lg:min-h-[calc(100vh-80px)]">
+          <!-- Left Column - Content -->
+          <div class="flex flex-col gap-6 lg:gap-8 order-2 lg:order-1">
+            <div class="inline-flex items-center gap-2">
+              <span data-i18n="hero_tag" class="text-sm font-medium text-muted-foreground tracking-wide">Avegena Medical Center · Geuensee, Lucerna</span>
+            </div>
+
+            <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight text-balance">
+              <span class="text-primary" data-i18n="hero_title_1">Medicina moderna,</span> 
+              <span class="text-accent" data-i18n="hero_title_2">preventiva</span> 
+              <span class="text-primary" data-i18n="hero_title_3">e individualizada na</span> 
+              <span class="text-[#1B8A6B]" data-i18n="hero_title_4">Suíça.</span>
+            </h1>
+
+            <p data-i18n="hero_description" class="text-lg text-muted-foreground leading-relaxed max-w-xl">No Avegena Medical Center, combinamos diagnósticos de última geração com uma abordagem holística. Cada paciente é único – e merece um tratamento tão individual quanto ele mesmo.</p>
+
+            <div class="flex flex-col sm:flex-row gap-4 mt-2">
+              <a href="#kontakt" data-i18n="hero_btn_appointment" class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ring-offset-background bg-accent hover:bg-accent/90 text-white h-12 px-8 text-base">Agendar consulta</a>
+              <a href="#behandlungen" data-i18n="hero_btn_treatments" class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ring-offset-background border border-primary text-primary hover:bg-primary/5 h-12 px-8 text-base bg-transparent">Ver tratamentos</a>
+            </div>
+          </div>
+
+          <!-- Right Column - Image -->
+          <div class="relative order-1 lg:order-2">
+            <div class="relative aspect-[4/3] lg:aspect-[3/4] w-full overflow-hidden rounded-2xl">
+              <img
+                src="../assets/images/hero-doctor.png"
+                alt="Arzt im Avegena Medical Center blickt auf die Schweizer Berge"
+                class="object-cover object-right w-full h-full"
+              />
+              <div class="absolute inset-0 bg-primary/10"></div>
+            </div>
+            <!-- Decorative elements -->
+            <div class="absolute -bottom-4 -left-4 w-24 h-24 bg-accent/10 rounded-2xl -z-10 hidden lg:block"></div>
+            <div class="absolute -top-4 -right-4 w-32 h-32 bg-primary/5 rounded-2xl -z-10 hidden lg:block"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Credibility Bar -->
+    <section class="bg-secondary py-12 lg:py-16">
+      <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+          <!-- Stat 1 -->
+          <div class="text-center">
+            <div class="flex items-baseline justify-center gap-1">
+              <span data-i18n="stats_experience_val" class="font-heading text-4xl sm:text-5xl font-extrabold text-accent">+20</span>
+              <span data-i18n="stats_experience_unit" class="text-lg font-semibold text-accent">Anos</span>
+            </div>
+            <p data-i18n="stats_experience_label" class="mt-2 text-sm text-muted-foreground">de Experiência Médica</p>
+          </div>
+          <!-- Stat 2 -->
+          <div class="text-center">
+            <div class="flex items-baseline justify-center gap-1">
+              <span data-i18n="stats_locations_val" class="font-heading text-4xl sm:text-5xl font-extrabold text-accent">3</span>
+              <span data-i18n="stats_locations_unit" class="text-lg font-semibold text-accent">Unidades</span>
+            </div>
+            <p data-i18n="stats_locations_label" class="mt-2 text-sm text-muted-foreground">na Suíça Central</p>
+          </div>
+          <!-- Stat 3 -->
+          <div class="text-center">
+            <div class="flex items-baseline justify-center gap-1">
+              <span data-i18n="stats_specialties_val" class="font-heading text-4xl sm:text-5xl font-extrabold text-accent">7</span>
+              <span data-i18n="stats_specialties_unit" class="text-lg font-semibold text-accent">Especialidades</span>
+            </div>
+            <p data-i18n="stats_specialties_label" class="mt-2 text-sm text-muted-foreground">Áreas de Tratamento</p>
+          </div>
+          <!-- Stat 4 -->
+          <div class="text-center">
+            <div class="flex items-baseline justify-center gap-1">
+              <span data-i18n="stats_approach_val" class="font-heading text-4xl sm:text-5xl font-extrabold text-accent">100%</span>
+            </div>
+            <p data-i18n="stats_approach_label" class="mt-2 text-sm text-muted-foreground">abordagem de tratamento individualizada</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Philosophy -->
+    <section id="ueber-uns" class="py-20 lg:py-28 bg-white">
+      <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center mb-16">
+          <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-balance">
+            <span class="text-primary" data-i18n="philosophy_title_1">Inspirado por</span> 
+            <span class="text-accent" data-i18n="philosophy_title_2">Avicena.</span> 
+            <span class="text-primary" data-i18n="philosophy_title_3">Guiado pela</span> 
+            <span class="text-[#1B8A6B]" data-i18n="philosophy_title_4">Ciência.</span>
+          </h2>
+          <p data-i18n="philosophy_description" class="mt-6 text-lg text-muted-foreground leading-relaxed">O nome «Avegena» é uma homenagem a Ibn Sina, conhecido como Avicena – um dos médicos e pensadores mais influentes da história da medicina. Sua abordagem holística, que via o corpo, a mente e a alma como uma unidade integrada, inspira nossa filosofia até hoje. Combinamos este conhecimento atemporal com as últimas descobertas da medicina moderna.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Pillar 1 -->
+          <div class="rounded-lg border-0 shadow-sm bg-secondary/50 hover:shadow-md transition-shadow">
+            <div class="p-8">
+              <div class="h-14 w-14 rounded-xl bg-accent flex items-center justify-center mb-6 text-white">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-7 w-7"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+              <h3 data-i18n="pillar_1_title" class="font-heading text-xl font-bold text-foreground mb-3">Autonomia</h3>
+              <p data-i18n="pillar_1_description" class="text-muted-foreground leading-relaxed">Respeitamos as suas decisões e apoiamos você na tomada de escolhas informadas sobre a sua saúde.</p>
+            </div>
+          </div>
+          <!-- Pillar 2 -->
+          <div class="rounded-lg border-0 shadow-sm bg-secondary/50 hover:shadow-md transition-shadow">
+            <div class="p-8">
+              <div class="h-14 w-14 rounded-xl bg-accent flex items-center justify-center mb-6 text-white">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-7 w-7"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <h3 data-i18n="pillar_2_title" class="font-heading text-xl font-bold text-foreground mb-3">Trabalho em Equipe</h3>
+              <p data-i18n="pillar_2_description" class="text-muted-foreground leading-relaxed">Nossos especialistas trabalham de forma interdisciplinar para garantir a você o melhor atendimento possível.</p>
+            </div>
+          </div>
+          <!-- Pillar 3 -->
+          <div class="rounded-lg border-0 shadow-sm bg-secondary/50 hover:shadow-md transition-shadow">
+            <div class="p-8">
+              <div class="h-14 w-14 rounded-xl bg-accent flex items-center justify-center mb-6 text-white">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-7 w-7"><path d="m11 17 2 2a1 1 0 0 0 1.4 0l4-4a1 1 0 0 0 0-1.4l-2-2a1 1 0 0 0-1.4 0l-4 4a1 1 0 0 0 0 1.4z"/><path d="m11 17-2.3-2.3a1 1 0 0 1 0-1.4l4-4a1 1 0 0 1 1.4 0l2.3 2.3a1 1 0 0 1 0 1.4l-4 4a1 1 0 0 1-1.4 0z"/><path d="m2 14 3.7-3.7a1 1 0 0 1 1.4 0L11 14"/><path d="m22 10-3.7 3.7a1 1 0 0 1-1.4 0L13 10"/></svg>
+              </div>
+              <h3 data-i18n="pillar_3_title" class="font-heading text-xl font-bold text-foreground mb-3">Parceria</h3>
+              <p data-i18n="pillar_3_description" class="text-muted-foreground leading-relaxed">Vemos a nós mesmos como seus parceiros de longo prazo no caminho para uma saúde e bem-estar melhores.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Treatment Areas -->
+    <section id="behandlungen" class="py-20 lg:py-28 bg-secondary/30">
+      <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12 lg:mb-16">
+          <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
+            <span class="text-primary" data-i18n="treatments_title_1">Nossas</span> 
+            <span class="text-accent" data-i18n="treatments_title_2">Áreas de Tratamento</span>
+          </h2>
+          <p data-i18n="treatments_subtitle" class="mt-4 text-lg text-muted-foreground">Cuidados médicos especializados em sete áreas principais – sempre com a pessoa no centro.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Treatment 1 -->
+          <div class="group rounded-lg border border-border bg-white hover:border-accent hover:shadow-lg transition-all duration-300">
+            <div class="p-6 lg:p-8">
+              <div class="h-12 w-12 rounded-lg bg-accent/10 flex items-center justify-center mb-5 group-hover:bg-accent transition-colors duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6 text-accent group-hover:text-white transition-colors duration-300"><path d="M4.7 19.3C6.6 21.2 9.6 22 12 21.2a9.7 9.7 0 0 0 5-4L17 17c-2 0-4-1.4-5-3.2L11 12.3c-1-1.8-3-3.2-5-3.2l-1 .1a9.7 9.7 0 0 0-4 5c-.8 2.4.1 5.4 2 7.3Z"/><path d="M19.3 4.7C17.4 2.8 14.4 2 12 2.8a9.7 9.7 0 0 0-5 4L7 7c2 0 4 1.4 5 3.2l1 1.5c1 1.8 3 3.2 5 3.2l1-.1a9.7 9.7 0 0 0 4-5c.8-2.4-.1-5.4-2-7.3Z"/><path d="m9 15 6-6"/></svg>
+              </div>
+              <h3 data-i18n="treatment_1_title" class="font-heading text-lg font-bold text-foreground mb-2">Medicina Personalizada</h3>
+              <p data-i18n="treatment_1_desc" class="text-muted-foreground text-sm leading-relaxed mb-4">Abordagens terapêuticas individualizadas com base na sua disposição genética e estilo de vida.</p>
+            </div>
+          </div>
+          <!-- Treatment 2 -->
+          <div class="group rounded-lg border border-border bg-white hover:border-accent hover:shadow-lg transition-all duration-300">
+            <div class="p-6 lg:p-8">
+              <div class="h-12 w-12 rounded-lg bg-accent/10 flex items-center justify-center mb-5 group-hover:bg-accent transition-colors duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6 text-accent group-hover:text-white transition-colors duration-300"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l1.5-4.5 2 9 1.5-4.5h6.27"/></svg>
+              </div>
+              <h3 data-i18n="treatment_2_title" class="font-heading text-lg font-bold text-foreground mb-2">Medicina Preventiva e de Longevidade</h3>
+              <p data-i18n="treatment_2_desc" class="text-muted-foreground text-sm leading-relaxed mb-4">Estratégias preventivas para uma vida longa e saudável com base em métodos cientificamente comprovados.</p>
+            </div>
+          </div>
+          <!-- Treatment 3 -->
+          <div class="group rounded-lg border border-border bg-white hover:border-accent hover:shadow-lg transition-all duration-300">
+            <div class="p-6 lg:p-8">
+              <div class="h-12 w-12 rounded-lg bg-accent/10 flex items-center justify-center mb-5 group-hover:bg-accent transition-colors duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6 text-accent group-hover:text-white transition-colors duration-300"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0-14 0"/><path d="M10 14h2"/><path d="M9 10H5"/><path d="M12 2H9a3 3 0 0 0-3 3v5a3 3 0 0 0 3 3h3a3 3 0 0 0 3-3V5a3 3 0 0 0-3-3Z"/><path d="M21 22a9 9 0 0 0-9-9"/></svg>
+              </div>
+              <h3 data-i18n="treatment_3_title" class="font-heading text-lg font-bold text-foreground mb-2">Doenças Raras</h3>
+              <p data-i18n="treatment_3_desc" class="text-muted-foreground text-sm leading-relaxed mb-4">Diagnósticos e tratamentos especializados para doenças complexas e raras.</p>
+            </div>
+          </div>
+          <!-- Treatment 4 -->
+          <div class="group rounded-lg border border-border bg-white hover:border-accent hover:shadow-lg transition-all duration-300">
+            <div class="p-6 lg:p-8">
+              <div class="h-12 w-12 rounded-lg bg-accent/10 flex items-center justify-center mb-5 group-hover:bg-accent transition-colors duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6 text-accent group-hover:text-white transition-colors duration-300"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </div>
+              <h3 data-i18n="treatment_4_title" class="font-heading text-lg font-bold text-foreground mb-2">Saúde Masculina e Hormônios</h3>
+              <p data-i18n="treatment_4_desc" class="text-muted-foreground text-sm leading-relaxed mb-4">Acompanhamento abrangente para equilíbrio hormonal e temas específicos de saúde masculina.</p>
+            </div>
+          </div>
+          <!-- Treatment 5 -->
+          <div class="group rounded-lg border border-border bg-white hover:border-accent hover:shadow-lg transition-all duration-300">
+            <div class="p-6 lg:p-8">
+              <div class="h-12 w-12 rounded-lg bg-accent/10 flex items-center justify-center mb-5 group-hover:bg-accent transition-colors duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6 text-accent group-hover:text-white transition-colors duration-300"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 3.58 1 9.3A7 7 0 0 1 11 20z"/><path d="M19 2c-2.26 4.33-5.27 7.14-8 10"/></svg>
+              </div>
+              <h3 data-i18n="treatment_5_title" class="font-heading text-lg font-bold text-foreground mb-2">Terapia com Canabinoides</h3>
+              <p data-i18n="treatment_5_desc" class="text-muted-foreground text-sm leading-relaxed mb-4">Uso médico controlado de canabinoides para indicações terapêuticas selecionadas.</p>
+            </div>
+          </div>
+          <!-- Treatment 6 -->
+          <div class="group rounded-lg border border-border bg-white hover:border-accent hover:shadow-lg transition-all duration-300">
+            <div class="p-6 lg:p-8">
+              <div class="h-12 w-12 rounded-lg bg-accent/10 flex items-center justify-center mb-5 group-hover:bg-accent transition-colors duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6 text-accent group-hover:text-white transition-colors duration-300"><path d="M4 2h16a2 2 0 0 1 2 2v5a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V4a2 2 0 0 1 2-2Z"/><path d="M8 15v1a6 6 0 0 0 6 6h2"/><circle cx="20" cy="10" r="2"/></svg>
+              </div>
+              <h3 data-i18n="treatment_6_title" class="font-heading text-lg font-bold text-foreground mb-2">Medicina Paliativa e do Trabalho</h3>
+              <p data-i18n="treatment_6_desc" class="text-muted-foreground text-sm leading-relaxed mb-4">Cuidados holísticos em fases difíceis da vida e prevenção da saúde ocupacional.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Personalized Medicine -->
+    <section id="personalisiert" class="py-20 lg:py-28 bg-white">
+      <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <!-- Left Column - Text -->
+          <div class="space-y-6">
+            <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.1] text-balance">
+              <span class="text-primary" data-i18n="dna_title_1">Sua</span> 
+              <span class="text-accent" data-i18n="dna_title_2">DNA.</span> 
+              <span class="text-primary" data-i18n="dna_title_3">Seu estilo de vida. Seu</span> 
+              <span class="text-[#1B8A6B]" data-i18n="dna_title_4">tratamento.</span>
+            </h2>
+            <p data-i18n="dna_description" class="text-lg text-muted-foreground leading-relaxed">Nenhuma pessoa é igual a outra – por que o atendimento médico deveria ser? Nossos planos de tratamento personalizados consideram sua constituição genética e seu estilo de vida únicos para resultados excelentes.</p>
+
+            <ul class="space-y-4 pt-2">
+              <li class="flex items-start gap-3">
+                <div class="h-6 w-6 rounded-full bg-accent flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 text-white"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <span data-i18n="dna_benefit_1" class="text-foreground">Análise genética para terapias sob medida</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <div class="h-6 w-6 rounded-full bg-accent flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 text-white"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <span data-i18n="dna_benefit_2" class="text-foreground">Consideração do seu estilo de vida individual</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <div class="h-6 w-6 rounded-full bg-accent flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 text-white"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <span data-i18n="dna_benefit_3" class="text-foreground">Diagnósticos e análises de biomarcadores modernos</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <div class="h-6 w-6 rounded-full bg-accent flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 text-white"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <span data-i18n="dna_benefit_4" class="text-foreground">Acompanhamento e ajustes a longo prazo</span>
+              </li>
+            </ul>
+
+            <div class="pt-4">
+              <a href="#kontakt" data-i18n="dna_btn" class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ring-offset-background bg-accent hover:bg-accent/90 text-white h-12 px-8">Agendar consulta de avaliação</a>
+            </div>
+          </div>
+
+          <!-- Right Column - DNA Visualization -->
+          <div class="relative">
+            <div class="aspect-square max-w-md mx-auto flex items-center justify-center">
+              <svg viewBox="0 0 200 400" class="w-full h-full max-w-[280px]" aria-hidden="true">
+                <!-- Left strand (blue) -->
+                <path d="M40,20 C40,50 160,70 160,100 C160,130 40,150 40,180 C40,210 160,230 160,260 C160,290 40,310 40,340 C40,360 100,380 160,380" fill="none" stroke="#0A3D62" stroke-width="6" stroke-linecap="round"/>
+                
+                <!-- Right strand (green) -->
+                <path d="M160,20 C160,50 40,70 40,100 C40,130 160,150 160,180 C160,210 40,230 40,260 C40,290 160,310 160,340 C160,360 100,380 40,380" fill="none" stroke="#0E8A6B" stroke-width="6" stroke-linecap="round"/>
+                
+                <!-- Horizontal base pairs -->
+                <line x1="52" y1="40" x2="148" y2="40" stroke="#0A3D62" stroke-width="3" stroke-linecap="round" />
+                <line x1="75" y1="60" x2="125" y2="60" stroke="#0E8A6B" stroke-width="3" stroke-linecap="round" />
+                <line x1="120" y1="80" x2="80" y2="80" stroke="#0A3D62" stroke-width="3" stroke-linecap="round" />
+                
+                <line x1="148" y1="100" x2="52" y2="100" stroke="#0E8A6B" stroke-width="3" stroke-linecap="round" />
+                <line x1="125" y1="120" x2="75" y2="120" stroke="#0A3D62" stroke-width="3" stroke-linecap="round" />
+                <line x1="80" y1="140" x2="120" y2="140" stroke="#0E8A6B" stroke-width="3" stroke-linecap="round" />
+                
+                <line x1="52" y1="160" x2="148" y2="160" stroke="#0A3D62" stroke-width="3" stroke-linecap="round" />
+                <line x1="75" y1="180" x2="125" y2="180" stroke="#0E8A6B" stroke-width="3" stroke-linecap="round" />
+                <line x1="120" y1="200" x2="80" y2="200" stroke="#0A3D62" stroke-width="3" stroke-linecap="round" />
+                
+                <line x1="148" y1="220" x2="52" y2="220" stroke="#0E8A6B" stroke-width="3" stroke-linecap="round" />
+                <line x1="125" y1="240" x2="75" y2="240" stroke="#0A3D62" stroke-width="3" stroke-linecap="round" />
+                <line x1="80" y1="260" x2="120" y2="260" stroke="#0E8A6B" stroke-width="3" stroke-linecap="round" />
+                
+                <line x1="52" y1="280" x2="148" y2="280" stroke="#0A3D62" stroke-width="3" stroke-linecap="round" />
+                <line x1="75" y1="300" x2="125" y2="300" stroke="#0E8A6B" stroke-width="3" stroke-linecap="round" />
+                <line x1="120" y1="320" x2="80" y2="320" stroke="#0A3D62" stroke-width="3" stroke-linecap="round" />
+                
+                <line x1="148" y1="340" x2="52" y2="340" stroke="#0E8A6B" stroke-width="3" stroke-linecap="round" />
+                <line x1="125" y1="360" x2="75" y2="360" stroke="#0A3D62" stroke-width="3" stroke-linecap="round" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Patient Journey -->
+    <section class="py-20 lg:py-28 bg-secondary/30">
+      <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12 lg:mb-16">
+          <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
+            <span class="text-primary" data-i18n="journey_title_1">Seu caminho para uma</span> 
+            <span class="text-accent" data-i18n="journey_title_2">saúde melhor</span>
+          </h2>
+          <p data-i18n="journey_subtitle" class="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">Um processo estruturado que acompanha você em cada etapa.</p>
+        </div>
+
+        <div class="relative">
+          <!-- Connection line - Desktop -->
+          <div class="hidden lg:block absolute top-12 left-[calc(12.5%+24px)] right-[calc(12.5%+24px)] h-0.5 bg-border"></div>
+
+          <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
+            <!-- Step 1 -->
+            <div class="relative text-center lg:text-left">
+              <div class="inline-flex items-center justify-center h-12 w-12 rounded-full bg-accent text-white font-heading font-bold text-lg mb-4 relative z-10">
+                01
+              </div>
+              <h3 data-i18n="journey_step_1_title" class="font-heading text-xl font-bold text-foreground mb-2">Consulta Inicial</h3>
+              <p data-i18n="journey_step_1_desc" class="text-muted-foreground text-sm leading-relaxed">Conhecemos você e compreendemos seus objetivos e preocupações de saúde.</p>
+            </div>
+            <!-- Step 2 -->
+            <div class="relative text-center lg:text-left">
+              <div class="inline-flex items-center justify-center h-12 w-12 rounded-full bg-accent text-white font-heading font-bold text-lg mb-4 relative z-10">
+                02
+              </div>
+              <h3 data-i18n="journey_step_2_title" class="font-heading text-xl font-bold text-foreground mb-2">Diagnósticos</h3>
+              <p data-i18n="journey_step_2_desc" class="text-muted-foreground text-sm leading-relaxed">Exames detalhados e análises laboratoriais de última geração para um quadro completo.</p>
+            </div>
+            <!-- Step 3 -->
+            <div class="relative text-center lg:text-left">
+              <div class="inline-flex items-center justify-center h-12 w-12 rounded-full bg-accent text-white font-heading font-bold text-lg mb-4 relative z-10">
+                03
+              </div>
+              <h3 data-i18n="journey_step_3_title" class="font-heading text-xl font-bold text-foreground mb-2">Plano Individual</h3>
+              <p data-i18n="journey_step_3_desc" class="text-muted-foreground text-sm leading-relaxed">Juntos, desenvolvemos um plano de tratamento personalizado para você.</p>
+            </div>
+            <!-- Step 4 -->
+            <div class="relative text-center lg:text-left">
+              <div class="inline-flex items-center justify-center h-12 w-12 rounded-full bg-accent text-white font-heading font-bold text-lg mb-4 relative z-10">
+                04
+              </div>
+              <h3 data-i18n="journey_step_4_title" class="font-heading text-xl font-bold text-foreground mb-2">Acompanhamento</h3>
+              <p data-i18n="journey_step_4_desc" class="text-muted-foreground text-sm leading-relaxed">Apoio e ajustes contínuos para garantir o sucesso terapêutico a longo prazo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Complex Conditions Banner -->
+    <section class="py-20 lg:py-28 bg-primary">
+      <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center">
+          <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.1] text-balance">
+            <span class="text-white" data-i18n="banner_title_1">Quando outros caminhos já estão</span> 
+            <span class="text-accent" data-i18n="banner_title_2">esgotados.</span> 
+            <span class="text-white" data-i18n="banner_title_3"></span>
+          </h2>
+          <p data-i18n="banner_desc" class="mt-6 text-lg text-white/80 leading-relaxed max-w-2xl mx-auto">Casos complexos exigem experiência especializada. Nossa equipe interdisciplinar é focada em casos nos quais abordagens tradicionais não trouxeram soluções. Dedicamos o tempo que o seu caso merece.</p>
+          <div class="mt-8">
+            <a href="#kontakt" data-i18n="banner_btn" class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ring-offset-background border border-white text-white hover:bg-white hover:text-primary h-12 px-8 bg-transparent">Fale com o Dr. Westphal</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Locations -->
+    <section id="standorte" class="py-20 lg:py-28 bg-white">
+      <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12 lg:mb-16">
+          <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
+            <span class="text-primary" data-i18n="locations_title_1">Nossas</span> 
+            <span class="text-accent" data-i18n="locations_title_2">Unidades</span>
+          </h2>
+          <p data-i18n="locations_subtitle" class="mt-4 text-lg text-muted-foreground">Três unidades na Suíça Central – sempre perto de você.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Location 1 -->
+          <div class="rounded-lg border border-border hover:border-accent/30 hover:shadow-lg transition-all overflow-hidden flex flex-col bg-white">
+            <div class="aspect-[4/3] relative overflow-hidden">
+              <img
+                src="../assets/images/location-geuensee.jpg"
+                alt="Avegena Medical Center Geuensee"
+                class="object-cover w-full h-full"
+              />
+            </div>
+            <div class="p-6 flex-grow flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <h3 class="font-heading text-xl font-bold text-foreground">Geuensee</h3>
+                  <span data-i18n="location_geuensee_badge" class="text-xs font-medium text-accent bg-accent/10 px-2 py-0.5 rounded-full">Sede Principal</span>
+                </div>
+                <div class="space-y-3 mt-4">
+                  <div class="flex items-start gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-accent flex-shrink-0 mt-0.5"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span class="text-muted-foreground text-sm">Musterstrasse 12, 6232 Geuensee</span>
+                  </div>
+                  <div class="flex items-start gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-accent flex-shrink-0 mt-0.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <span class="text-muted-foreground text-sm">Mo–Fr: 08:00–18:00</span>
+                  </div>
+                </div>
+              </div>
+              <a href="https://maps.google.com/?q=Geuensee+Luzern" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-sm font-medium text-accent hover:text-accent/80 mt-4 transition-colors">
+                <span data-i18n="route_plan">Traçar rota</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              </a>
+            </div>
+          </div>
+          <!-- Location 2 -->
+          <div class="rounded-lg border border-border hover:border-accent/30 hover:shadow-lg transition-all overflow-hidden flex flex-col bg-white">
+            <div class="aspect-[4/3] relative overflow-hidden">
+              <img
+                src="../assets/images/location-luzern.jpg"
+                alt="Avegena Medical Center Luzern Zentrum"
+                class="object-cover w-full h-full"
+              />
+            </div>
+            <div class="p-6 flex-grow flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <h3 class="font-heading text-xl font-bold text-foreground">Luzern Zentrum</h3>
+                  <span data-i18n="location_consult_badge" class="text-xs font-medium text-accent bg-accent/10 px-2 py-0.5 rounded-full">Consultório</span>
+                </div>
+                <div class="space-y-3 mt-4">
+                  <div class="flex items-start gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-accent flex-shrink-0 mt-0.5"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span class="text-muted-foreground text-sm">Bahnhofstrasse 45, 6003 Luzern</span>
+                  </div>
+                  <div class="flex items-start gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-accent flex-shrink-0 mt-0.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <span class="text-muted-foreground text-sm">Mo–Fr: 09:00–17:00</span>
+                  </div>
+                </div>
+              </div>
+              <a href="https://maps.google.com/?q=Luzern+Bahnhofstrasse" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-sm font-medium text-accent hover:text-accent/80 mt-4 transition-colors">
+                <span data-i18n="route_plan">Traçar rota</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              </a>
+            </div>
+          </div>
+          <!-- Location 3 -->
+          <div class="rounded-lg border border-border hover:border-accent/30 hover:shadow-lg transition-all overflow-hidden flex flex-col bg-white">
+            <div class="aspect-[4/3] relative overflow-hidden">
+              <img
+                src="../assets/images/location-sursee.jpg"
+                alt="Avegena Medical Center Sursee"
+                class="object-cover w-full h-full"
+              />
+            </div>
+            <div class="p-6 flex-grow flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <h3 class="font-heading text-xl font-bold text-foreground">Sursee</h3>
+                  <span data-i18n="location_consult_badge" class="text-xs font-medium text-accent bg-accent/10 px-2 py-0.5 rounded-full">Consultório</span>
+                </div>
+                <div class="space-y-3 mt-4">
+                  <div class="flex items-start gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-accent flex-shrink-0 mt-0.5"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span class="text-muted-foreground text-sm">Centralstrasse 8, 6210 Sursee</span>
+                  </div>
+                  <div class="flex items-start gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-accent flex-shrink-0 mt-0.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <span class="text-muted-foreground text-sm">Mo–Do: 08:30–16:30</span>
+                  </div>
+                </div>
+              </div>
+              <a href="https://maps.google.com/?q=Sursee+Centralstrasse" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-sm font-medium text-accent hover:text-accent/80 mt-4 transition-colors">
+                <span data-i18n="route_plan">Traçar rota</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 lg:py-28 bg-secondary/30">
+      <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12 lg:mb-16">
+          <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
+            <span class="text-primary" data-i18n="faq_title_1">Perguntas</span> 
+            <span class="text-accent" data-i18n="faq_title_2">Frequentes</span>
+          </h2>
+          <p data-i18n="faq_subtitle" class="mt-4 text-lg text-muted-foreground">Respostas para as principais dúvidas de nossos pacientes.</p>
+        </div>
+
+        <div class="max-w-3xl mx-auto space-y-4">
+          <!-- FAQ 1 -->
+          <div class="faq-item bg-white border border-border rounded-lg px-6 transition-all duration-300" data-state="closed">
+            <h3 class="flex">
+              <button class="faq-trigger flex flex-1 items-center justify-between gap-4 py-5 text-left font-medium text-foreground transition-all hover:no-underline focus:outline-none">
+                <span data-i18n="faq_1_q">O que é medicina personalizada e como ela funciona?</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="faq-icon h-5 w-5 shrink-0 text-accent transition-transform duration-300"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
+              </button>
+            </h3>
+            <div class="faq-content overflow-hidden transition-all duration-300 max-h-0">
+              <div data-i18n="faq_1_a" class="text-muted-foreground pb-5 leading-relaxed text-sm">A medicina personalizada considera seus fatores individuais genéticos, bioquímicos e de estilo de vida para desenhar tratamentos sob medida. Utilizamos ferramentas diagnósticas modernas para montar um mapa completo da sua saúde.</div>
+            </div>
+          </div>
+          <!-- FAQ 2 -->
+          <div class="faq-item bg-white border border-border rounded-lg px-6 transition-all duration-300" data-state="closed">
+            <h3 class="flex">
+              <button class="faq-trigger flex flex-1 items-center justify-between gap-4 py-5 text-left font-medium text-foreground transition-all hover:no-underline focus:outline-none">
+                <span data-i18n="faq_2_q">Os custos são cobertos pelo seguro de saúde?</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="faq-icon h-5 w-5 shrink-0 text-accent transition-transform duration-300"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
+              </button>
+            </h3>
+            <div class="faq-content overflow-hidden transition-all duration-300 max-h-0">
+              <div data-i18n="faq_2_a" class="text-muted-foreground pb-5 leading-relaxed text-sm">Vários de nossos serviços são cobertos pelo seguro básico ou complementar. Teremos prazer em orientar você sobre os custos previstos e reembolsos potenciais antes do início do tratamento.</div>
+            </div>
+          </div>
+          <!-- FAQ 3 -->
+          <div class="faq-item bg-white border border-border rounded-lg px-6 transition-all duration-300" data-state="closed">
+            <h3 class="flex">
+              <button class="faq-trigger flex flex-1 items-center justify-between gap-4 py-5 text-left font-medium text-foreground transition-all hover:no-underline focus:outline-none">
+                <span data-i18n="faq_3_q">Quanto tempo leva para conseguir uma consulta?</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="faq-icon h-5 w-5 shrink-0 text-accent transition-transform duration-300"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
+              </button>
+            </h3>
+            <div class="faq-content overflow-hidden transition-all duration-300 max-h-0">
+              <div data-i18n="faq_3_a" class="text-muted-foreground pb-5 leading-relaxed text-sm">Trabalhamos para agendar sua primeira consulta dentro de 1 a 2 semanas. Em casos urgentes, consultas de curto prazo são viáveis. Entre em contato por telefone ou WhatsApp para agendar rapidamente.</div>
+            </div>
+          </div>
+          <!-- FAQ 4 -->
+          <div class="faq-item bg-white border border-border rounded-lg px-6 transition-all duration-300" data-state="closed">
+            <h3 class="flex">
+              <button class="faq-trigger flex flex-1 items-center justify-between gap-4 py-5 text-left font-medium text-foreground transition-all hover:no-underline focus:outline-none">
+                <span data-i18n="faq_4_q">Preciso de um encaminhamento do meu médico de família?</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="faq-icon h-5 w-5 shrink-0 text-accent transition-transform duration-300"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
+              </button>
+            </h3>
+            <div class="faq-content overflow-hidden transition-all duration-300 max-h-0">
+              <div data-i18n="faq_4_a" class="text-muted-foreground pb-5 leading-relaxed text-sm">Na maioria dos nossos serviços, nenhum encaminhamento é necessário. Você pode nos contatar diretamente. Se tiver um, traga-o à primeira consulta, pois pode ser útil para coberturas de seguros específicas.</div>
+            </div>
+          </div>
+          <!-- FAQ 5 -->
+          <div class="faq-item bg-white border border-border rounded-lg px-6 transition-all duration-300" data-state="closed">
+            <h3 class="flex">
+              <button class="faq-trigger flex flex-1 items-center justify-between gap-4 py-5 text-left font-medium text-foreground transition-all hover:no-underline focus:outline-none">
+                <span data-i18n="faq_5_q">Como funciona uma análise genética?</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="faq-icon h-5 w-5 shrink-0 text-accent transition-transform duration-300"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
+              </button>
+            </h3>
+            <div class="faq-content overflow-hidden transition-all duration-300 max-h-0">
+              <div data-i18n="faq_5_a" class="text-muted-foreground pb-5 leading-relaxed text-sm">Uma análise genética começa com uma amostra simples de saliva ou coleta de sangue. A amostra é processada em laboratórios especializados. Após 2 a 4 semanas, revisamos os resultados em detalhe e formulamos orientações exclusivas.</div>
+            </div>
+          </div>
+          <!-- FAQ 6 -->
+          <div class="faq-item bg-white border border-border rounded-lg px-6 transition-all duration-300" data-state="closed">
+            <h3 class="flex">
+              <button class="faq-trigger flex flex-1 items-center justify-between gap-4 py-5 text-left font-medium text-foreground transition-all hover:no-underline focus:outline-none">
+                <span data-i18n="faq_6_q">Vocês oferecem consultas online (telemedicina)?</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="faq-icon h-5 w-5 shrink-0 text-accent transition-transform duration-300"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
+              </button>
+            </h3>
+            <div class="faq-content overflow-hidden transition-all duration-300 max-h-0">
+              <div data-i18n="faq_6_a" class="text-muted-foreground pb-5 leading-relaxed text-sm">Sim, oferecemos consultas por vídeo para casos adequados. Isso é bastante prático para retornos e revisões de exames laboratoriais. Solicite esse formato ao agendar.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="kontakt" class="py-20 lg:py-28 bg-white">
+      <div class="mx-auto max-w-[800px] px-4 sm:px-6 lg:px-8 text-center space-y-8">
+        <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.1] text-balance">
+          <span class="text-primary" data-i18n="contact_title_1">Sua saúde merece um</span> 
+          <span class="text-accent" data-i18n="contact_title_2">plano personalizado.</span>
+        </h2>
+        <p data-i18n="contact_description" class="text-lg text-muted-foreground leading-relaxed max-w-xl mx-auto">Entre em contato conosco hoje mesmo e descubra como podemos ajudar você. Nossa equipe está ansiosa para conhecer você.</p>
+
+        <div class="pt-4 flex justify-center">
+          <a href="https://wa.me/41000000000" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ring-offset-background bg-[#25D366] hover:bg-[#20bd5a] text-white h-12 px-8 gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+            <span data-i18n="whatsapp_contact_cta">Contato direto via WhatsApp</span>
+          </a>
+        </div>
+
+        <div class="pt-8 flex flex-col sm:flex-row justify-center items-center gap-8 sm:gap-16 border-t border-border/60 max-w-md mx-auto">
+          <div class="text-center sm:text-left">
+            <h3 data-i18n="contact_phone" class="font-semibold text-xs text-muted-foreground uppercase tracking-wider mb-1">Telefone</h3>
+            <p class="text-lg font-bold text-primary">+41 41 000 00 00</p>
+          </div>
+          <div class="text-center sm:text-left">
+            <h3 data-i18n="contact_email" class="font-semibold text-xs text-muted-foreground uppercase tracking-wider mb-1">E-mail</h3>
+            <p class="text-lg font-bold text-primary">kontakt@avegena.ch</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-foreground text-white">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+      <!-- Main Footer -->
+      <div class="py-12 lg:py-16 grid md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+        <!-- Column 1 - Logo & Mission -->
+        <div class="space-y-4">
+          <img src="../assets/images/logo-avegena.png" alt="Avegena Medical Center Logo" class="h-10 w-auto brightness-0 invert" />
+          <p data-i18n="footer_desc" class="text-sm text-white/70 leading-relaxed">Seu centro suíço de medicina personalizada, longevidade e tratamento de doenças raras. Unimos a excelência científica ao acompanhamento atencioso.</p>
+        </div>
+
+        <!-- Column 2 - Navigation -->
+        <div>
+          <h3 data-i18n="footer_nav" class="font-semibold text-white mb-4">Navegação</h3>
+          <ul class="space-y-3">
+            <li><a href="#ueber-uns" data-i18n="nav_about" class="text-sm text-white/70 hover:text-white transition-colors">Sobre nós</a></li>
+            <li><a href="#behandlungen" data-i18n="nav_treatments" class="text-sm text-white/70 hover:text-white transition-colors">Tratamentos</a></li>
+            <li><a href="#standorte" data-i18n="nav_locations" class="text-sm text-white/70 hover:text-white transition-colors">Unidades</a></li>
+            <li><a href="#kontakt" data-i18n="nav_contact" class="text-sm text-white/70 hover:text-white transition-colors">Contato</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3 - Contact -->
+        <div>
+          <h3 data-i18n="footer_contact" class="font-semibold text-white mb-4">Contato</h3>
+          <ul class="space-y-3">
+            <li>
+              <span data-i18n="contact_phone" class="text-xs text-white/50 block">Telefone</span>
+              <span class="text-sm text-white/70">+41 41 000 00 00</span>
+            </li>
+            <li>
+              <span data-i18n="contact_email" class="text-xs text-white/50 block">E-mail</span>
+              <span class="text-sm text-white/70">kontakt@avegena.ch</span>
+            </li>
+            <li>
+              <span data-i18n="footer_address_label" class="text-xs text-white/50 block">Sede Principal</span>
+              <span class="text-sm text-white/70">Musterstrasse 12, 6232 Geuensee</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 4 - Language Switcher Footer -->
+        <div>
+          <h3 data-i18n="footer_lang" class="font-semibold text-white mb-4">Idioma</h3>
+          <div class="flex flex-wrap gap-2">
+            <a href="../" class="footer-lang-btn px-3 py-1.5 text-sm rounded-md transition-colors bg-white/10 text-white/70 hover:bg-white/20" >DE</a>
+            <a href="../fr/" class="footer-lang-btn px-3 py-1.5 text-sm rounded-md transition-colors bg-white/10 text-white/70 hover:bg-white/20" >FR</a>
+            <a href="../it/" class="footer-lang-btn px-3 py-1.5 text-sm rounded-md transition-colors bg-white/10 text-white/70 hover:bg-white/20" >IT</a>
+            <a href="../en/" class="footer-lang-btn px-3 py-1.5 text-sm rounded-md transition-colors bg-white/10 text-white/70 hover:bg-white/20" >EN</a>
+            <a href="../pt/" class="footer-lang-btn px-3 py-1.5 text-sm rounded-md transition-colors bg-white text-foreground font-semibold" aria-current="page">PT</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="py-6 border-t border-white/10">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+          <div class="flex flex-wrap items-center justify-center gap-4 text-sm text-white/60">
+            <span data-i18n="footer_copyright">© 2026 Avegena Medical Center</span>
+            <span class="flex items-center gap-4">
+              <span class="hidden md:inline">·</span>
+              <a href="/impressum" data-i18n="footer_legal_impressum" class="hover:text-white transition-colors">Aviso Legal</a>
+            </span>
+            <span class="flex items-center gap-4">
+              <span class="hidden md:inline">·</span>
+              <a href="/datenschutz" data-i18n="footer_legal_datenschutz" class="hover:text-white transition-colors">Privacidade</a>
+            </span>
+            <span class="flex items-center gap-4">
+              <span class="hidden md:inline">·</span>
+              <a href="/agb" data-i18n="footer_legal_agb" class="hover:text-white transition-colors">Termos de Uso</a>
+            </span>
+          </div>
+          <p data-i18n="footer_badge" class="text-xs text-white/40 text-center md:text-right">Autorizado pela Swissmedic · Todos os tratamentos em acordo com o direito médico suíço</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile WhatsApp Button -->
+  <a href="https://wa.me/41000000000" target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 z-50 flex md:hidden items-center justify-center h-14 w-14 rounded-full bg-[#25D366] text-white shadow-lg hover:bg-[#20bd5a] hover:scale-105 transition-all animate-bounce" aria-label="Kontakt per WhatsApp">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-7 w-7" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+  </a>
+
+  <!-- Script Files -->
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/script.js" defer></script>
+</body>
+</html>
