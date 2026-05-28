@@ -12,7 +12,7 @@ const LANGUAGES = {
     code: 'de-CH',
     name: 'DE',
     path: '', // Root directory
-    titleSuffix: 'Personalisierte Medizin in Geuensee, Luzern',
+    titleSuffix: 'Personalisierte Medizin',
     description: 'Avegena Medical Center – Ihr Schweizer Zentrum für personalisierte Medizin, Langlebigkeit und seltene Krankheiten. Individuelle Behandlungsansätze mit über 20 Jahren Erfahrung.',
     keywords: 'personalisierte Medizin, Langlebigkeit, seltene Krankheiten, Geuensee, Luzern, Schweiz, Avegena',
     schemaSpecialties: ['Personalisierte Medizin', 'Langlebigkeit', 'Seltene Krankheiten', 'Cannabinoid-Therapie']
@@ -21,7 +21,7 @@ const LANGUAGES = {
     code: 'fr-CH',
     name: 'FR',
     path: 'fr',
-    titleSuffix: 'Médecine personnalisée à Geuensee, Lucerne',
+    titleSuffix: 'Médecine personnalisée',
     description: 'Centre Médical Avegena – Votre centre suisse pour la médecine personnalisée, la longévité et les maladies rares. Approches thérapeutiques personnalisées avec plus de 20 ans d\'expérience.',
     keywords: 'médecine personnalisée, longévité, maladies rares, Geuensee, Lucerne, Suisse, Avegena',
     schemaSpecialties: ['Médecine personnalisée', 'Longévité', 'Maladies rares', 'Thérapie par les cannabinoïdes']
@@ -30,7 +30,7 @@ const LANGUAGES = {
     code: 'it-CH',
     name: 'IT',
     path: 'it',
-    titleSuffix: 'Medicina personalizzata a Geuensee, Lucerna',
+    titleSuffix: 'Medicina personalizzata',
     description: 'Avegena Medical Center – Il vostro centro svizzero per la medicina personalizzata, la longevità e le malattie rare. Approcci terapeutici personalizzati con oltre 20 anni di esperienza.',
     keywords: 'medicina personalizzata, longevità, malattie rare, Geuensee, Lucerna, Svizzera, Avegena',
     schemaSpecialties: ['Medicina personalizzata', 'Longevità', 'Malattie rare', 'Terapia con cannabinoidi']
@@ -39,7 +39,7 @@ const LANGUAGES = {
     code: 'en-CH',
     name: 'EN',
     path: 'en',
-    titleSuffix: 'Personalized Medicine in Geuensee, Lucerne',
+    titleSuffix: 'Personalized Medicine',
     description: 'Avegena Medical Center – Your Swiss center for personalized medicine, longevity, and rare diseases. Individualized treatment plans backed by over 20 years of experience.',
     keywords: 'personalized medicine, longevity, rare diseases, Geuensee, Lucerne, Switzerland, Avegena',
     schemaSpecialties: ['Personalized Medicine', 'Longevity', 'Rare Diseases', 'Cannabinoid Therapy']
@@ -48,7 +48,7 @@ const LANGUAGES = {
     code: 'pt-BR',
     name: 'PT',
     path: 'pt',
-    titleSuffix: 'Medicina personalizada em Geuensee, Lucerna',
+    titleSuffix: 'Medicina personalizada',
     description: 'Avegena Medical Center – Seu centro suíço de medicina personalizada, longevidade e doenças raras. Planos de tratamento individualizados com mais de 20 anos de experiência.',
     keywords: 'medicina personalizada, longevidade, doenças raras, Geuensee, Lucerna, Suíça, Avegena',
     schemaSpecialties: ['Medicina Personalizada', 'Longevidade', 'Doenças Raras', 'Terapia com Canabinoides']
