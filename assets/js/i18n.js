@@ -9,7 +9,7 @@ const translations = {
     whatsapp_contact_cta: "Direkt per WhatsApp kontaktieren",
     
     // Hero
-    hero_tag: "Avegena Medical Center · Geuensee, Luzern",
+    hero_tag: "Avegena Medical Center",
     hero_title_1: "Moderne,",
     hero_title_2: "präventive",
     hero_title_3: "und individuelle Medizin in der",
@@ -149,7 +149,7 @@ const translations = {
     whatsapp_contact_cta: "Contact directly via WhatsApp",
     
     // Hero
-    hero_tag: "Avegena Medical Center · Geuensee, Lucerne",
+    hero_tag: "Avegena Medical Center",
     hero_title_1: "Modern,",
     hero_title_2: "preventive",
     hero_title_3: "and personalized medicine in",
@@ -289,7 +289,7 @@ const translations = {
     whatsapp_contact_cta: "Contacter directement via WhatsApp",
     
     // Hero
-    hero_tag: "Centre Médical Avegena · Geuensee, Lucerne",
+    hero_tag: "Centre Médical Avegena",
     hero_title_1: "Médecine moderne,",
     hero_title_2: "préventive",
     hero_title_3: "et personnalisée en",
@@ -429,7 +429,7 @@ const translations = {
     whatsapp_contact_cta: "Contatta direttamente via WhatsApp",
     
     // Hero
-    hero_tag: "Avegena Medical Center · Geuensee, Lucerna",
+    hero_tag: "Avegena Medical Center",
     hero_title_1: "Medicina moderna,",
     hero_title_2: "preventiva",
     hero_title_3: "e personalizzata in",
@@ -569,7 +569,7 @@ const translations = {
     whatsapp_contact_cta: "Contato direto via WhatsApp",
     
     // Hero
-    hero_tag: "Avegena Medical Center · Geuensee, Lucerna",
+    hero_tag: "Avegena Medical Center",
     hero_title_1: "Medicina moderna,",
     hero_title_2: "preventiva",
     hero_title_3: "e individualizada na",

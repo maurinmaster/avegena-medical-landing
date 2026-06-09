@@ -105,6 +105,14 @@ Object.keys(LANGUAGES).forEach((langKey) => {
 
   let html = templateHtml;
 
+  // 0. Clean up existing injected blocks so we don't duplicate them
+  html = html.replace(/<!-- Language Preference Detection & Root Redirection -->\s*<script>[\s\S]*?<\/script>/gi, '');
+  html = html.replace(/<!-- Language Preference Preservation -->\s*<script>[\s\S]*?<\/script>/gi, '');
+  html = html.replace(/<link rel="canonical"[^>]*>/gi, '');
+  html = html.replace(/<link rel="alternate"[^>]*>/gi, '');
+  html = html.replace(/<!-- Swiss Geo-Targeting Tags -->\s*<meta name="geo\.region"[^>]*>\s*<meta name="geo\.placename"[^>]*>\s*<meta name="geo\.position"[^>]*>\s*<meta name="ICBM"[^>]*>/gi, '');
+  html = html.replace(/<!-- Localized Schema\.org JSON-LD Structured Data -->\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/gi, '');
+
   // 1. Set html lang attribute
   html = html.replace(/<html lang="[^"]+"/, `<html lang="${cfg.code === 'pt-BR' ? 'pt-BR' : cfg.code.split('-')[0]}"`);
 
