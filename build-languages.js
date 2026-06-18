@@ -264,39 +264,39 @@ Object.keys(LANGUAGES).forEach((langKey) => {
   // We'll replace buttons inside elements with specific data-lang values.
   
   // Desktop Menu Switchers replacement
-  const dropdownButtonRegex = /<button class="flex w-full items-center px-4 py-2[^>]*data-lang="([^"]+)"[^>]*>([\s\S]*?)<\/button>/g;
+  const dropdownButtonRegex = /<(?:button|a)[^>]*class="flex w-full items-center px-4 py-2[^>]*data-lang="([^"]+)"[^>]*>([\s\S]*?)<\/(?:button|a)>/g;
   html = html.replace(dropdownButtonRegex, (match, targetLang, labelText) => {
     const targetCfg = LANGUAGES[targetLang];
-    const targetUrl = cfg.path ? `../${targetCfg.path ? targetCfg.path + '/' : ''}` : (targetCfg.path ? `${targetCfg.path}/` : './');
+    const targetUrl = cfg.path ? `../${targetCfg.path ? targetCfg.path + '/index.html' : 'index.html'}` : (targetCfg.path ? `${targetCfg.path}/index.html` : 'index.html');
     const isActive = targetLang === langKey;
     const classes = isActive 
       ? 'flex w-full items-center px-4 py-2 text-sm text-left text-foreground hover:bg-secondary font-semibold'
       : 'flex w-full items-center px-4 py-2 text-sm text-left text-muted-foreground hover:bg-secondary';
-    return `<a href="${targetUrl}" class="${classes}" role="menuitem">${labelText}</a>`;
+    return `<a href="${targetUrl}" data-lang="${targetLang}" class="${classes}" role="menuitem">${labelText}</a>`;
   });
 
   // Mobile Menu Switchers replacement
-  const mobileButtonRegex = /<button class="mobile-lang-btn[^>]*data-lang="([^"]+)"[^>]*>([\s\S]*?)<\/button>/g;
+  const mobileButtonRegex = /<(?:button|a)[^>]*class="mobile-lang-btn[^>]*data-lang="([^"]+)"[^>]*>([\s\S]*?)<\/(?:button|a)>/g;
   html = html.replace(mobileButtonRegex, (match, targetLang, labelText) => {
     const targetCfg = LANGUAGES[targetLang];
-    const targetUrl = cfg.path ? `../${targetCfg.path ? targetCfg.path + '/' : ''}` : (targetCfg.path ? `${targetCfg.path}/` : './');
+    const targetUrl = cfg.path ? `../${targetCfg.path ? targetCfg.path + '/index.html' : 'index.html'}` : (targetCfg.path ? `${targetCfg.path}/index.html` : 'index.html');
     const isActive = targetLang === langKey;
     const classes = isActive
       ? 'mobile-lang-btn px-3 py-1.5 text-sm rounded-md transition-colors bg-white border border-border text-foreground font-semibold'
       : 'mobile-lang-btn px-3 py-1.5 text-sm rounded-md transition-colors bg-white/10 border border-border/50 text-muted-foreground hover:bg-secondary hover:text-foreground';
-    return `<a href="${targetUrl}" class="${classes}">${labelText}</a>`;
+    return `<a href="${targetUrl}" data-lang="${targetLang}" class="${classes}">${labelText}</a>`;
   });
 
   // Footer Switchers replacement
-  const footerButtonRegex = /<button class="footer-lang-btn[^>]*data-lang="([^"]+)"[^>]*>([\s\S]*?)<\/button>/g;
+  const footerButtonRegex = /<(?:button|a)[^>]*class="footer-lang-btn[^>]*data-lang="([^"]+)"[^>]*>([\s\S]*?)<\/(?:button|a)>/g;
   html = html.replace(footerButtonRegex, (match, targetLang, labelText) => {
     const targetCfg = LANGUAGES[targetLang];
-    const targetUrl = cfg.path ? `../${targetCfg.path ? targetCfg.path + '/' : ''}` : (targetCfg.path ? `${targetCfg.path}/` : './');
+    const targetUrl = cfg.path ? `../${targetCfg.path ? targetCfg.path + '/index.html' : 'index.html'}` : (targetCfg.path ? `${targetCfg.path}/index.html` : 'index.html');
     const isActive = targetLang === langKey;
     const classes = isActive
       ? 'footer-lang-btn px-3 py-1.5 text-sm rounded-md transition-colors bg-white text-foreground font-semibold'
       : 'footer-lang-btn px-3 py-1.5 text-sm rounded-md transition-colors bg-white/10 text-white/70 hover:bg-white/20';
-    return `<a href="${targetUrl}" class="${classes}" ${isActive ? 'aria-current="page"' : ''}>${labelText}</a>`;
+    return `<a href="${targetUrl}" data-lang="${targetLang}" class="${classes}" ${isActive ? 'aria-current="page"' : ''}>${labelText}</a>`;
   });
 
   // Also replace the main Desktop Dropdown Button Label text: e.g. "DE" with active language name
