@@ -152,11 +152,11 @@ Object.keys(LANGUAGES).forEach((langKey) => {
     'image': `${DOMAIN}/assets/images/logo-avegena.png`,
     '@id': `${DOMAIN}/#medicalcenter`,
     'url': `${DOMAIN}/`,
-    'telephone': '+41 41 000 00 00',
+    'telephone': '+41 41 921 66 66',
     'priceRange': 'CHF',
     'address': {
       '@type': 'PostalAddress',
-      'streetAddress': 'Musterstrasse 12',
+      'streetAddress': 'Postmatte 4',
       'addressLocality': 'Geuensee',
       'postalCode': '6232',
       'addressRegion': 'LU',
