@@ -132,7 +132,13 @@
         if (!raw) return;
         var arr = JSON.parse(raw);
         if (Array.isArray(arr)) {
-          arr.forEach(function (m) { addBubble(m.content, m.role === "user" ? "user" : "bot"); });
+          arr.forEach(function (m) {
+            if (m.role === "user") {
+              addBubble(m.content, "user");
+            } else {
+              splitMessages(m.content).forEach(function (p) { addBubble(p, "bot"); });
+            }
+          });
           history = arr;
         }
       } catch (e) {}
@@ -149,6 +155,38 @@
 
     // ---- envio ----
     var busy = false;
+
+    // Quebra a resposta do bot em mensagens separadas (delimitador "---").
+    function splitMessages(text) {
+      return String(text)
+        .split(/\n?[ \t]*-{3,}[ \t]*\n?/)
+        .map(function (s) { return s.trim(); })
+        .filter(Boolean);
+    }
+
+    // Renderiza cada mensagem como um balão, com "digitando" e pausa entre elas.
+    function renderBotSequential(parts, done) {
+      var i = 0;
+      (function step() {
+        if (i >= parts.length) { if (done) done(); return; }
+        showTyping();
+        var part = parts[i];
+        var delay = Math.min(900, 250 + part.length * 6);
+        setTimeout(function () {
+          hideTyping();
+          addBubble(part, "bot");
+          i++;
+          setTimeout(step, 300);
+        }, delay);
+      })();
+    }
+
+    function finishTurn() {
+      busy = false;
+      if (sendBtn) sendBtn.disabled = false;
+      input.focus();
+    }
+
     function send(text) {
       text = (text || "").trim();
       if (!text || busy) return;
@@ -163,16 +201,15 @@
 
       getReply(text).then(function (reply) {
         hideTyping();
-        addBubble(reply, "bot");
         history.push({ role: "assistant", content: reply });
         save();
+        var parts = splitMessages(reply);
+        if (!parts.length) parts = [reply];
+        renderBotSequential(parts, finishTurn);
       }).catch(function () {
         hideTyping();
         addBubble(t("chat_error", "Sorry, please try again."), "bot");
-      }).then(function () {
-        busy = false;
-        if (sendBtn) sendBtn.disabled = false;
-        input.focus();
+        finishTurn();
       });
     }
 
