@@ -157,9 +157,10 @@
     var busy = false;
 
     // Quebra a resposta do bot em mensagens separadas (delimitador "---").
+    // Separa em balões: por linha em branco (parágrafo) OU por uma linha com "---".
     function splitMessages(text) {
       return String(text)
-        .split(/\n?[ \t]*-{3,}[ \t]*\n?/)
+        .split(/(?:\r?\n){2,}|\r?\n[ \t]*-{3,}[ \t]*(?:\r?\n|$)/)
         .map(function (s) { return s.trim(); })
         .filter(Boolean);
     }
@@ -171,13 +172,14 @@
         if (i >= parts.length) { if (done) done(); return; }
         showTyping();
         var part = parts[i];
-        var delay = Math.min(900, 250 + part.length * 6);
+        // tempo de "digitação" proporcional ao tamanho (0,9s a 2,0s) — dá fluidez
+        var typingMs = Math.max(900, Math.min(2000, 600 + part.length * 14));
         setTimeout(function () {
           hideTyping();
           addBubble(part, "bot");
           i++;
-          setTimeout(step, 300);
-        }, delay);
+          setTimeout(step, 550); // pausa entre as mensagens
+        }, typingMs);
       })();
     }
 

@@ -160,6 +160,11 @@
   white-space: pre-wrap;
   word-wrap: break-word;
   overflow-wrap: anywhere;
+  animation: avg-chat-in 0.28s ease;
+}
+@keyframes avg-chat-in {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 .avg-chat-msg--bot {
   align-self: flex-start;
@@ -295,5 +300,6 @@
 @media (prefers-reduced-motion: reduce) {
   .avg-chat-panel,
   .avg-chat-launcher,
+  .avg-chat-msg,
   .avg-chat-typing span { transition: none; animation: none; }
 }
