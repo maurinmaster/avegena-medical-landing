@@ -7,9 +7,13 @@
 (function () {
   "use strict";
 
-  // ---- Configuração (preenchida na F5 / deploy) --------------------------
-  var BACKEND_URL = ""; // ex.: "https://avegena-chat-backend.up.railway.app"
-  var USE_MOCK = true;  // F5 troca para false quando o backend estiver no ar
+  // ---- Configuração ------------------------------------------------------
+  // Em localhost usa o backend local (:3000); em produção, a URL pública (Railway).
+  var BACKEND_URL =
+    location.hostname === "localhost" || location.hostname === "127.0.0.1"
+      ? "http://localhost:3000"
+      : "https://AVEGENA-BACKEND.up.railway.app"; // TODO(deploy): trocar pela URL real do Railway
+  var USE_MOCK = false;
 
   var STORAGE_KEY = "avgChatHistory";
   var SESSION_KEY = "avgChatSession";
@@ -83,10 +87,23 @@
 
     // ---- render ----
     function scrollDown() { messagesEl.scrollTop = messagesEl.scrollHeight; }
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+    // Markdown mínimo e seguro (escapa HTML antes): **negrito**, *itálico*, quebras de linha.
+    function mdToHtml(text) {
+      var s = escapeHtml(text);
+      s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      s = s.replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
+      s = s.replace(/\n/g, "<br>");
+      return s;
+    }
     function addBubble(text, role) {
       var div = document.createElement("div");
-      div.className = "avg-chat-msg avg-chat-msg--" + (role === "user" ? "user" : "bot");
-      div.textContent = text;
+      var isUser = role === "user";
+      div.className = "avg-chat-msg avg-chat-msg--" + (isUser ? "user" : "bot");
+      if (isUser) { div.textContent = text; }
+      else { div.innerHTML = mdToHtml(text); }
       messagesEl.appendChild(div);
       scrollDown();
       return div;
@@ -182,6 +199,9 @@
         if (!r.ok) throw new Error("backend " + r.status);
         return r.json();
       }).then(function (data) {
+        if (data && data.lead && data.lead.submitted && !data.reply) {
+          return t("chat_lead_thanks", "");
+        }
         return (data && data.reply) || t("chat_error", "");
       });
     }
