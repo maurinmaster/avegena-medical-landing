@@ -187,9 +187,33 @@
       input.focus();
     }
 
+    // ---- botões rápidos Sim/Não ----
+    function clearQuickReplies() {
+      var q = document.getElementById("avg-chat-quick");
+      if (q && q.parentNode) q.parentNode.removeChild(q);
+    }
+    function renderQuickReplies() {
+      clearQuickReplies();
+      var wrap = document.createElement("div");
+      wrap.className = "avg-chat-quick";
+      wrap.id = "avg-chat-quick";
+      [["chat_yes", "Sim"], ["chat_no", "Não"]].forEach(function (pair) {
+        var label = t(pair[0], pair[1]);
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "avg-chat-quick-btn";
+        btn.textContent = label;
+        btn.addEventListener("click", function () { send(label); });
+        wrap.appendChild(btn);
+      });
+      messagesEl.appendChild(wrap);
+      scrollDown();
+    }
+
     function send(text) {
       text = (text || "").trim();
       if (!text || busy) return;
+      clearQuickReplies();
       addBubble(text, "user");
       history.push({ role: "user", content: text });
       save();
@@ -199,13 +223,17 @@
       if (sendBtn) sendBtn.disabled = true;
       showTyping();
 
-      getReply(text).then(function (reply) {
+      getReply(text).then(function (res) {
         hideTyping();
+        var reply = res.reply;
         history.push({ role: "assistant", content: reply });
         save();
         var parts = splitMessages(reply);
         if (!parts.length) parts = [reply];
-        renderBotSequential(parts, finishTurn);
+        renderBotSequential(parts, function () {
+          if (res.offerYesNo) renderQuickReplies();
+          finishTurn();
+        });
       }).catch(function () {
         hideTyping();
         addBubble(t("chat_error", "Sorry, please try again."), "bot");
@@ -219,7 +247,7 @@
       if (USE_MOCK || !BACKEND_URL) {
         return new Promise(function (resolve) {
           setTimeout(function () {
-            resolve("✅ (demo) Recebi: \"" + text + "\".\n\nEm breve estarei conectado à IA real para tirar suas dúvidas, indicar a unidade mais próxima e registrar seu contato para agendamento.");
+            resolve({ reply: "✅ (demo) Recebi: \"" + text + "\".", offerYesNo: false });
           }, 700);
         });
       }
@@ -236,10 +264,9 @@
         if (!r.ok) throw new Error("backend " + r.status);
         return r.json();
       }).then(function (data) {
-        if (data && data.lead && data.lead.submitted && !data.reply) {
-          return t("chat_lead_thanks", "");
-        }
-        return (data && data.reply) || t("chat_error", "");
+        var reply = (data && data.reply) || "";
+        if (data && data.lead && data.lead.submitted && !reply) reply = t("chat_lead_thanks", "");
+        return { reply: reply || t("chat_error", ""), offerYesNo: !!(data && data.offerYesNo) };
       });
     }
 

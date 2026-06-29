@@ -211,6 +211,28 @@
   padding: 8px 10px;
 }
 
+/* botões rápidos Sim/Não */
+.avg-chat-quick {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-self: flex-start;
+  margin-top: 2px;
+}
+.avg-chat-quick-btn {
+  border: 1px solid var(--accent, #0E8A6B);
+  background: #fff;
+  color: var(--accent, #0E8A6B);
+  border-radius: 9999px;
+  padding: 7px 18px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.avg-chat-quick-btn:hover { background: var(--accent, #0E8A6B); color: #fff; }
+
 /* ---- Área de input ----------------------------------------------------- */
 .avg-chat-input-area {
   display: flex;

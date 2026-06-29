@@ -134,6 +134,8 @@ const translations = {
     chat_consent: "Mit dem Absenden Ihrer Daten stimmen Sie zu, dass das Avegena-Team Sie zur Terminvereinbarung kontaktiert.",
     chat_error: "Es gab ein technisches Problem. Bitte versuchen Sie es erneut oder rufen Sie uns an.",
     chat_lead_thanks: "Vielen Dank! Unser Team meldet sich in Kürze bei Ihnen, um den Termin zu vereinbaren.",
+    chat_yes: "Ja",
+    chat_no: "Nein",
     contact_email: "E-Mail",
 
     // Footer
@@ -283,6 +285,8 @@ const translations = {
     chat_consent: "By sending your details you agree that the Avegena team may contact you to schedule an appointment.",
     chat_error: "There was a technical problem. Please try again or give us a call.",
     chat_lead_thanks: "Thank you! Our team will contact you shortly to schedule your appointment.",
+    chat_yes: "Yes",
+    chat_no: "No",
     contact_email: "Email",
 
     // Footer
@@ -432,6 +436,8 @@ const translations = {
     chat_consent: "En envoyant vos données, vous acceptez que l'équipe Avegena vous contacte pour planifier un rendez-vous.",
     chat_error: "Un problème technique est survenu. Veuillez réessayer ou nous appeler.",
     chat_lead_thanks: "Merci ! Notre équipe vous contactera bientôt pour planifier votre rendez-vous.",
+    chat_yes: "Oui",
+    chat_no: "Non",
     contact_email: "E-mail",
 
     // Footer
@@ -581,6 +587,8 @@ const translations = {
     chat_consent: "Inviando i tuoi dati accetti che il team Avegena ti contatti per fissare un appuntamento.",
     chat_error: "Si è verificato un problema tecnico. Riprova o chiamaci.",
     chat_lead_thanks: "Grazie! Il nostro team ti contatterà a breve per fissare l'appuntamento.",
+    chat_yes: "Sì",
+    chat_no: "No",
     contact_email: "E-mail",
 
     // Footer
@@ -730,6 +738,8 @@ const translations = {
     chat_consent: "Ao enviar seus dados, você concorda que a equipe da Avegena entre em contato para agendar a consulta.",
     chat_error: "Houve um problema técnico. Tente novamente ou ligue para nós.",
     chat_lead_thanks: "Obrigado! Nossa equipe entrará em contato em breve para agendar sua consulta.",
+    chat_yes: "Sim",
+    chat_no: "Não",
     contact_email: "E-mail",
 
     // Footer
