@@ -125,6 +125,15 @@ const translations = {
     contact_title_2: "persönlichen Plan.",
     contact_description: "Nehmen Sie noch heute Kontakt mit uns auf und erfahren Sie, wie wir Ihnen helfen können. Unser Team freut sich darauf, Sie kennenzulernen.",
     contact_phone: "Telefon",
+    // Chat Widget (IA conversacional)
+    chat_title: "Avegena Assistent",
+    chat_status: "Online",
+    chat_welcome: "Hallo! 👋 Ich bin der digitale Assistent von Avegena. Wie kann ich Ihnen helfen – Fragen zu unseren Leistungen oder einen Termin vereinbaren?",
+    chat_input_placeholder: "Schreiben Sie eine Nachricht…",
+    chat_send: "Senden",
+    chat_consent: "Mit dem Absenden Ihrer Daten stimmen Sie zu, dass das Avegena-Team Sie zur Terminvereinbarung kontaktiert.",
+    chat_error: "Es gab ein technisches Problem. Bitte versuchen Sie es erneut oder rufen Sie uns an.",
+    chat_lead_thanks: "Vielen Dank! Unser Team meldet sich in Kürze bei Ihnen, um den Termin zu vereinbaren.",
     contact_email: "E-Mail",
 
     // Footer
@@ -265,6 +274,15 @@ const translations = {
     contact_title_2: "personal plan.",
     contact_description: "Get in touch with us today and learn how we can help you. Our team looks forward to meeting you.",
     contact_phone: "Phone",
+    // Chat Widget (IA conversacional)
+    chat_title: "Avegena Assistant",
+    chat_status: "Online",
+    chat_welcome: "Hi! 👋 I'm Avegena's digital assistant. How can I help — questions about our services or booking an appointment?",
+    chat_input_placeholder: "Type a message…",
+    chat_send: "Send",
+    chat_consent: "By sending your details you agree that the Avegena team may contact you to schedule an appointment.",
+    chat_error: "There was a technical problem. Please try again or give us a call.",
+    chat_lead_thanks: "Thank you! Our team will contact you shortly to schedule your appointment.",
     contact_email: "Email",
 
     // Footer
@@ -405,6 +423,15 @@ const translations = {
     contact_title_2: "plan personnalisé.",
     contact_description: "Contactez-nous dès aujourd'hui pour découvrir comment nous pouvons vous aider. Notre équipe se réjouit de faire votre connaissance.",
     contact_phone: "Téléphone",
+    // Chat Widget (IA conversacional)
+    chat_title: "Assistant Avegena",
+    chat_status: "En ligne",
+    chat_welcome: "Bonjour ! 👋 Je suis l'assistant numérique d'Avegena. Comment puis-je vous aider — des questions sur nos services ou prendre rendez-vous ?",
+    chat_input_placeholder: "Écrivez un message…",
+    chat_send: "Envoyer",
+    chat_consent: "En envoyant vos données, vous acceptez que l'équipe Avegena vous contacte pour planifier un rendez-vous.",
+    chat_error: "Un problème technique est survenu. Veuillez réessayer ou nous appeler.",
+    chat_lead_thanks: "Merci ! Notre équipe vous contactera bientôt pour planifier votre rendez-vous.",
     contact_email: "E-mail",
 
     // Footer
@@ -545,6 +572,15 @@ const translations = {
     contact_title_2: "piano personalizzato.",
     contact_description: "Mettiti in contatto con noi oggi e scopri come possiamo aiutarti. Il nostro team non vede l'ora di conoscerti.",
     contact_phone: "Telefono",
+    // Chat Widget (IA conversacional)
+    chat_title: "Assistente Avegena",
+    chat_status: "Online",
+    chat_welcome: "Ciao! 👋 Sono l'assistente digitale di Avegena. Come posso aiutarti — domande sui nostri servizi o prenotare un appuntamento?",
+    chat_input_placeholder: "Scrivi un messaggio…",
+    chat_send: "Invia",
+    chat_consent: "Inviando i tuoi dati accetti che il team Avegena ti contatti per fissare un appuntamento.",
+    chat_error: "Si è verificato un problema tecnico. Riprova o chiamaci.",
+    chat_lead_thanks: "Grazie! Il nostro team ti contatterà a breve per fissare l'appuntamento.",
     contact_email: "E-mail",
 
     // Footer
@@ -685,6 +721,15 @@ const translations = {
     contact_title_2: "plano personalizado.",
     contact_description: "Entre em contato conosco hoje mesmo e descubra como podemos ajudar você. Nossa equipe está ansiosa para conhecer você.",
     contact_phone: "Telefone",
+    // Chat Widget (IA conversacional)
+    chat_title: "Assistente Avegena",
+    chat_status: "Online",
+    chat_welcome: "Olá! 👋 Sou o assistente digital da Avegena. Como posso ajudar — dúvidas sobre nossos serviços ou agendar uma consulta?",
+    chat_input_placeholder: "Escreva uma mensagem…",
+    chat_send: "Enviar",
+    chat_consent: "Ao enviar seus dados, você concorda que a equipe da Avegena entre em contato para agendar a consulta.",
+    chat_error: "Houve um problema técnico. Tente novamente ou ligue para nós.",
+    chat_lead_thanks: "Obrigado! Nossa equipe entrará em contato em breve para agendar sua consulta.",
     contact_email: "E-mail",
 
     // Footer
