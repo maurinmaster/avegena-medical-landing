@@ -128,7 +128,7 @@ const translations = {
     // Chat Widget (IA conversacional)
     chat_title: "Avegena Assistent",
     chat_status: "Online",
-    chat_welcome: "Hallo! 👋 Ich bin der digitale Assistent von Avegena. Wie kann ich Ihnen helfen – Fragen zu unseren Leistungen oder einen Termin vereinbaren?",
+    chat_welcome: "Hallo! 👋 Ich bin der digitale Assistent von Avegena. Wie kann ich Ihnen helfen? Ich beantworte Fragen zu unseren Leistungen oder vereinbare einen Termin für Sie.",
     chat_input_placeholder: "Schreiben Sie eine Nachricht…",
     chat_send: "Senden",
     chat_consent: "Mit dem Absenden Ihrer Daten stimmen Sie zu, dass das Avegena-Team Sie zur Terminvereinbarung kontaktiert.",
@@ -277,7 +277,7 @@ const translations = {
     // Chat Widget (IA conversacional)
     chat_title: "Avegena Assistant",
     chat_status: "Online",
-    chat_welcome: "Hi! 👋 I'm Avegena's digital assistant. How can I help — questions about our services or booking an appointment?",
+    chat_welcome: "Hi! 👋 I'm Avegena's digital assistant. How can I help? I can answer questions about our services or book an appointment for you.",
     chat_input_placeholder: "Type a message…",
     chat_send: "Send",
     chat_consent: "By sending your details you agree that the Avegena team may contact you to schedule an appointment.",
@@ -426,7 +426,7 @@ const translations = {
     // Chat Widget (IA conversacional)
     chat_title: "Assistant Avegena",
     chat_status: "En ligne",
-    chat_welcome: "Bonjour ! 👋 Je suis l'assistant numérique d'Avegena. Comment puis-je vous aider — des questions sur nos services ou prendre rendez-vous ?",
+    chat_welcome: "Bonjour ! 👋 Je suis l'assistant numérique d'Avegena. Comment puis-je vous aider ? Je réponds à vos questions sur nos services ou je prends un rendez-vous pour vous.",
     chat_input_placeholder: "Écrivez un message…",
     chat_send: "Envoyer",
     chat_consent: "En envoyant vos données, vous acceptez que l'équipe Avegena vous contacte pour planifier un rendez-vous.",
@@ -575,7 +575,7 @@ const translations = {
     // Chat Widget (IA conversacional)
     chat_title: "Assistente Avegena",
     chat_status: "Online",
-    chat_welcome: "Ciao! 👋 Sono l'assistente digitale di Avegena. Come posso aiutarti — domande sui nostri servizi o prenotare un appuntamento?",
+    chat_welcome: "Ciao! 👋 Sono l'assistente digitale di Avegena. Come posso aiutarti? Posso rispondere a domande sui nostri servizi o fissare un appuntamento per te.",
     chat_input_placeholder: "Scrivi un messaggio…",
     chat_send: "Invia",
     chat_consent: "Inviando i tuoi dati accetti che il team Avegena ti contatti per fissare un appuntamento.",
@@ -724,7 +724,7 @@ const translations = {
     // Chat Widget (IA conversacional)
     chat_title: "Assistente Avegena",
     chat_status: "Online",
-    chat_welcome: "Olá! 👋 Sou o assistente digital da Avegena. Como posso ajudar — dúvidas sobre nossos serviços ou agendar uma consulta?",
+    chat_welcome: "Olá! 👋 Sou o assistente digital da Avegena. Como posso ajudar? Consigo tirar dúvidas sobre nossos serviços ou agendar uma consulta.",
     chat_input_placeholder: "Escreva uma mensagem…",
     chat_send: "Enviar",
     chat_consent: "Ao enviar seus dados, você concorda que a equipe da Avegena entre em contato para agendar a consulta.",

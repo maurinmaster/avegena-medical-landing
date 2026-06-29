@@ -24,6 +24,9 @@
     var form = document.getElementById("avg-chat-form");
     var input = document.getElementById("avg-chat-input");
     var sendBtn = document.getElementById("avg-chat-send");
+    var welcomeEl = document.getElementById("avg-chat-welcome");
+    var titleEl = document.getElementById("avg-chat-title");
+    var statusEl = panel ? panel.querySelector(".avg-chat-status") : null;
     if (!launcher || !panel || !messagesEl || !form || !input) return;
 
     // ---- i18n helper ----
@@ -44,8 +47,26 @@
       return fallback || "";
     }
 
-    if (launcher) launcher.setAttribute("aria-label", t("chat_title", "Chat"));
-    if (sendBtn) sendBtn.setAttribute("aria-label", t("chat_send", "Send"));
+    // Sincroniza os textos do widget com o idioma atual da página.
+    // (welcome, placeholder, título, status e aria) — cobre tanto o carregamento
+    // quanto a troca de idioma em tempo real do site.
+    function applyLang() {
+      if (titleEl) titleEl.textContent = t("chat_title", titleEl.textContent);
+      if (statusEl) statusEl.textContent = t("chat_status", statusEl.textContent);
+      if (welcomeEl) welcomeEl.textContent = t("chat_welcome", welcomeEl.textContent);
+      if (input) input.placeholder = t("chat_input_placeholder", input.placeholder);
+      if (launcher) launcher.setAttribute("aria-label", t("chat_title", "Chat"));
+      if (sendBtn) sendBtn.setAttribute("aria-label", t("chat_send", "Send"));
+    }
+    applyLang();
+    // O site troca de idioma alterando <html lang="..."> (script.js). Observamos
+    // esse atributo para re-traduzir o widget junto, sem precisar recarregar.
+    try {
+      new MutationObserver(applyLang).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["lang"]
+      });
+    } catch (e) {}
 
     // ---- abrir / fechar ----
     function openPanel() {
