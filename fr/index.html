@@ -26,6 +26,7 @@
   
   
   
+  
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Avegena Medical Center | Médecine personnalisée</title>
@@ -49,6 +50,17 @@
 
   <!-- Chat Widget (IA conversacional) -->
   <link rel="stylesheet" href="../assets/css/chat-widget.css">
+
+  
+  
+  
+  
+  
+  
+  
+  
+
+  
 
   
   
@@ -1163,7 +1175,7 @@
     <div class="avg-chat-panel" id="avg-chat-panel" role="dialog" aria-modal="false" aria-labelledby="avg-chat-title">
       <div class="avg-chat-header">
         <span class="avg-chat-header-avatar">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+          <img src="../assets/apple-icon.png" alt="Avegena" />
         </span>
         <span class="avg-chat-header-text">
           <span class="avg-chat-title" id="avg-chat-title" data-i18n="chat_title">Assistant Avegena</span>
@@ -1175,11 +1187,11 @@
       </div>
 
       <div class="avg-chat-messages" id="avg-chat-messages">
-        <div class="avg-chat-msg avg-chat-msg--bot" data-i18n="chat_welcome">Bonjour ! 👋 Je suis l'assistant numérique d'Avegena. Comment puis-je vous aider — des questions sur nos services ou prendre rendez-vous ?</div>
+        <div class="avg-chat-msg avg-chat-msg--bot" id="avg-chat-welcome" data-i18n="chat_welcome">Bonjour ! 👋 Je suis l'assistant numérique d'Avegena. Comment puis-je vous aider ? Je réponds à vos questions sur nos services ou je prends un rendez-vous pour vous.</div>
       </div>
 
       <form class="avg-chat-input-area" id="avg-chat-form">
-        <textarea class="avg-chat-input" id="avg-chat-input" rows="1" data-i18n-placeholder="Écrivez un message…" placeholder="Schreiben Sie eine Nachricht…"></textarea>
+        <textarea class="avg-chat-input" id="avg-chat-input" rows="1" placeholder="Écrivez un message…" data-i18n-placeholder="chat_input_placeholder"></textarea>
         <button type="submit" class="avg-chat-send" id="avg-chat-send" aria-label="Senden">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
         </button>
