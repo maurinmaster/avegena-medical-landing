@@ -157,10 +157,12 @@
     var busy = false;
 
     // Quebra a resposta do bot em mensagens separadas (delimitador "---").
-    // Separa em balões: por linha em branco (parágrafo) OU por uma linha com "---".
+    // Separa em balões: remove linhas só com "---" e corta nas linhas em branco.
     function splitMessages(text) {
       return String(text)
-        .split(/(?:\r?\n){2,}|\r?\n[ \t]*-{3,}[ \t]*(?:\r?\n|$)/)
+        .replace(/\r\n/g, "\n")
+        .replace(/^[ \t]*-{3,}[ \t]*$/gm, "")
+        .split(/\n{2,}/)
         .map(function (s) { return s.trim(); })
         .filter(Boolean);
     }
