@@ -25,6 +25,7 @@
   
   
   
+  
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Avegena Medical Center | Medicina personalizada</title>
@@ -45,6 +46,20 @@
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="../assets/css/styles.css">
+
+  <!-- Chat Widget (IA conversacional) -->
+  <link rel="stylesheet" href="../assets/css/chat-widget.css">
+
+  
+  
+  
+  
+  
+  
+  
+  
+
+  
 
   
   
@@ -1138,5 +1153,40 @@
   <!-- Script Files -->
   <script src="../assets/js/i18n.js"></script>
   <script src="../assets/js/script.js" defer></script>
+
+  <!-- CHAT WIDGET START -->
+  <div class="avg-chat" id="avg-chat">
+    <button type="button" class="avg-chat-launcher" id="avg-chat-launcher" aria-label="Avegena Assistent">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    </button>
+
+    <div class="avg-chat-panel" id="avg-chat-panel" role="dialog" aria-modal="false" aria-labelledby="avg-chat-title">
+      <div class="avg-chat-header">
+        <span class="avg-chat-header-avatar">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+        </span>
+        <span class="avg-chat-header-text">
+          <span class="avg-chat-title" id="avg-chat-title" data-i18n="chat_title">Assistente Avegena</span>
+          <span class="avg-chat-status" data-i18n="chat_status">Online</span>
+        </span>
+        <button type="button" class="avg-chat-close" id="avg-chat-close" aria-label="Schließen">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="avg-chat-messages" id="avg-chat-messages">
+        <div class="avg-chat-msg avg-chat-msg--bot" data-i18n="chat_welcome">Olá! 👋 Sou o assistente digital da Avegena. Como posso ajudar — dúvidas sobre nossos serviços ou agendar uma consulta?</div>
+      </div>
+
+      <form class="avg-chat-input-area" id="avg-chat-form">
+        <textarea class="avg-chat-input" id="avg-chat-input" rows="1" data-i18n-placeholder="Escreva uma mensagem…" placeholder="Schreiben Sie eine Nachricht…"></textarea>
+        <button type="submit" class="avg-chat-send" id="avg-chat-send" aria-label="Senden">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+  <script src="../assets/js/chat-widget.js" defer></script>
+  <!-- CHAT WIDGET END -->
 </body>
 </html>
