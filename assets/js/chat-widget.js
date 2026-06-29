@@ -12,7 +12,7 @@
   var BACKEND_URL =
     location.hostname === "localhost" || location.hostname === "127.0.0.1"
       ? "http://localhost:3000"
-      : "https://AVEGENA-BACKEND.up.railway.app"; // TODO(deploy): trocar pela URL real do Railway
+      : "https://avegena-backend-ai-production.up.railway.app"; // backend em produção (Railway)
   var USE_MOCK = false;
 
   var STORAGE_KEY = "avgChatHistory";
