@@ -1,0 +1,193 @@
+/* ==========================================================================
+   Avegena — Chat Widget (IA conversacional)
+   F4: comportamento + resposta MOCK (demo). A integração real com o backend
+   (Railway/OpenRouter) entra na F5 — ver bloco marcado "MOCK".
+   Vanilla JS, sem dependências. Reusa o objeto global `translations` (i18n.js).
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  // ---- Configuração (preenchida na F5 / deploy) --------------------------
+  var BACKEND_URL = ""; // ex.: "https://avegena-chat-backend.up.railway.app"
+  var USE_MOCK = true;  // F5 troca para false quando o backend estiver no ar
+
+  var STORAGE_KEY = "avgChatHistory";
+  var SESSION_KEY = "avgChatSession";
+
+  function init() {
+    var root = document.getElementById("avg-chat");
+    if (!root) return;
+    var launcher = document.getElementById("avg-chat-launcher");
+    var panel = document.getElementById("avg-chat-panel");
+    var closeBtn = document.getElementById("avg-chat-close");
+    var messagesEl = document.getElementById("avg-chat-messages");
+    var form = document.getElementById("avg-chat-form");
+    var input = document.getElementById("avg-chat-input");
+    var sendBtn = document.getElementById("avg-chat-send");
+    if (!launcher || !panel || !messagesEl || !form || !input) return;
+
+    // ---- i18n helper ----
+    function langKey() {
+      var raw = (document.documentElement.lang || "de").toLowerCase();
+      if (typeof translations === "undefined") return raw;
+      if (translations[raw]) return raw;
+      var base = raw.split("-")[0];
+      return translations[base] ? base : "de";
+    }
+    function t(key, fallback) {
+      try {
+        var lk = langKey();
+        if (typeof translations !== "undefined" && translations[lk] && translations[lk][key] != null) {
+          return translations[lk][key];
+        }
+      } catch (e) {}
+      return fallback || "";
+    }
+
+    if (launcher) launcher.setAttribute("aria-label", t("chat_title", "Chat"));
+    if (sendBtn) sendBtn.setAttribute("aria-label", t("chat_send", "Send"));
+
+    // ---- abrir / fechar ----
+    function openPanel() {
+      panel.classList.add("is-open");
+      launcher.classList.add("is-hidden");
+      setTimeout(function () { input.focus(); }, 250);
+    }
+    function closePanel() {
+      panel.classList.remove("is-open");
+      launcher.classList.remove("is-hidden");
+    }
+    launcher.addEventListener("click", openPanel);
+    closeBtn.addEventListener("click", closePanel);
+
+    // ---- render ----
+    function scrollDown() { messagesEl.scrollTop = messagesEl.scrollHeight; }
+    function addBubble(text, role) {
+      var div = document.createElement("div");
+      div.className = "avg-chat-msg avg-chat-msg--" + (role === "user" ? "user" : "bot");
+      div.textContent = text;
+      messagesEl.appendChild(div);
+      scrollDown();
+      return div;
+    }
+    function showTyping() {
+      var el = document.createElement("div");
+      el.className = "avg-chat-typing";
+      el.id = "avg-chat-typing";
+      el.innerHTML = "<span></span><span></span><span></span>";
+      messagesEl.appendChild(el);
+      scrollDown();
+    }
+    function hideTyping() {
+      var el = document.getElementById("avg-chat-typing");
+      if (el) el.parentNode.removeChild(el);
+    }
+
+    // ---- histórico (sessionStorage); o welcome estático NÃO entra aqui ----
+    var history = [];
+    function save() {
+      try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(history)); } catch (e) {}
+    }
+    function restore() {
+      try {
+        var raw = sessionStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        var arr = JSON.parse(raw);
+        if (Array.isArray(arr)) {
+          arr.forEach(function (m) { addBubble(m.content, m.role === "user" ? "user" : "bot"); });
+          history = arr;
+        }
+      } catch (e) {}
+    }
+    function sessionId() {
+      var id = "";
+      try { id = sessionStorage.getItem(SESSION_KEY) || ""; } catch (e) {}
+      if (!id) {
+        id = "s-" + Math.random().toString(36).slice(2) + "-" + Date.now();
+        try { sessionStorage.setItem(SESSION_KEY, id); } catch (e) {}
+      }
+      return id;
+    }
+
+    // ---- envio ----
+    var busy = false;
+    function send(text) {
+      text = (text || "").trim();
+      if (!text || busy) return;
+      addBubble(text, "user");
+      history.push({ role: "user", content: text });
+      save();
+      input.value = "";
+      autoGrow();
+      busy = true;
+      if (sendBtn) sendBtn.disabled = true;
+      showTyping();
+
+      getReply(text).then(function (reply) {
+        hideTyping();
+        addBubble(reply, "bot");
+        history.push({ role: "assistant", content: reply });
+        save();
+      }).catch(function () {
+        hideTyping();
+        addBubble(t("chat_error", "Sorry, please try again."), "bot");
+      }).then(function () {
+        busy = false;
+        if (sendBtn) sendBtn.disabled = false;
+        input.focus();
+      });
+    }
+
+    // ---- obtém a resposta ----
+    function getReply(text) {
+      // ===================== MOCK (F4) — substituído na F5 =================
+      if (USE_MOCK || !BACKEND_URL) {
+        return new Promise(function (resolve) {
+          setTimeout(function () {
+            resolve("✅ (demo) Recebi: \"" + text + "\".\n\nEm breve estarei conectado à IA real para tirar suas dúvidas, indicar a unidade mais próxima e registrar seu contato para agendamento.");
+          }, 700);
+        });
+      }
+      // ===================== Integração real (F5) ==========================
+      return fetch(BACKEND_URL + "/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          sessionId: sessionId(),
+          messages: history,
+          pageLang: document.documentElement.lang || "de"
+        })
+      }).then(function (r) {
+        if (!r.ok) throw new Error("backend " + r.status);
+        return r.json();
+      }).then(function (data) {
+        return (data && data.reply) || t("chat_error", "");
+      });
+    }
+
+    // ---- input: Enter envia, Shift+Enter quebra linha, auto-grow ----
+    function autoGrow() {
+      input.style.height = "auto";
+      input.style.height = Math.min(input.scrollHeight, 96) + "px";
+    }
+    input.addEventListener("input", autoGrow);
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        send(input.value);
+      }
+    });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      send(input.value);
+    });
+
+    restore();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
